@@ -1051,8 +1051,10 @@ a.chip:focus-visible { outline-offset: 3px; }
 .section--dark a.chip:hover { color: var(--white); }
 
 /* ---- Town tiles (homepage "Homes for sale by town") -------------------- */
-/* Each tile opens that town's live listings. Newton is the featured tile:
-   2 columns on phones (2 + 4 rows), 3 x 3 on tablets, 5 + 5 on desktop. */
+/* Each tile opens that town's live listings. Newton is the featured tile.
+   Ten towns (Wellesley added 2026-12-08), so every row stays full:
+   5 rows of 2 on phones, Newton across the top then 3 x 3 on tablets,
+   Newton + 3 then 6 on desktop. */
 .towns { margin-top: var(--space-8); }
 .towns__title { margin-bottom: var(--space-2); font-size: var(--text-xl); }
 .towns > p { margin-bottom: var(--space-5); }
@@ -1066,16 +1068,14 @@ a.chip:focus-visible { outline-offset: 3px; }
   list-style: none;
 }
 
-.town-tiles > :first-child { grid-column: span 2; }
-
 @media (min-width: 40em) {
   .town-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .town-tiles > :first-child { grid-column: auto; }
+  .town-tiles > :first-child { grid-column: span 3; }
 }
 
 @media (min-width: 64em) {
-  .town-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .town-tiles > :first-child { grid-column: span 2; }
+  .town-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .town-tiles > :first-child { grid-column: span 3; }
 }
 
 .town-tile {
