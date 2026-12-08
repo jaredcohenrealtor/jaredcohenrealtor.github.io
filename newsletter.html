@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Newsletter from Jared Cohen | Newton, MA REALTOR®</title>
-  <meta name="description" content="Sign up for Jared Cohen's monthly email in two editions: Newton-area market numbers, events and open houses, or renting and first-home tips anywhere.">
+  <meta name="description" content="Sign up for Jared Cohen's monthly email in two editions, Newton-area market numbers and events or renting and first-home tips anywhere. Pick one or both.">
   <link rel="canonical" href="https://www.jaredcohenrealtor.com/newsletter.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jared Cohen | MA REALTOR®">
   <meta property="og:title" content="Newsletter from Jared Cohen | MA REALTOR®">
-  <meta property="og:description" content="One short email a month from Jared, in two editions: Newton and nearby, or everywhere else. Pick yours and unsubscribe any time.">
+  <meta property="og:description" content="One short email a month from Jared, in two editions: Newton and nearby, and everywhere else. Pick one or both and unsubscribe any time.">
   <meta property="og:url" content="https://www.jaredcohenrealtor.com/newsletter.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://www.jaredcohenrealtor.com/assets/images/brand/og-image.jpg">
@@ -72,7 +72,7 @@
         <div class="hero__text">
           <span class="eyebrow">Newsletter</span>
           <h1 id="newsletter-title">A monthly note from me</h1>
-          <p class="lead">One short email a month, in two editions. Pick the one that matches your plans.</p>
+          <p class="lead">One short email a month, in two editions. Pick the one that matches your plans, or both.</p>
         </div>
         <div class="hero__media">
           <div class="arch">
@@ -91,7 +91,7 @@
         <div class="card newsletter-signup" data-reveal>
           <h2 id="newsletter-form-title" class="newsletter-signup__heading">Sign up</h2>
           <!-- Sends to the Worker through forms.js (data-lead-form="newsletter"); field spec in docs/lead-capture.md.
-               The note carries #ras-subscribed, the edition's #ras-newsletter-… tag and, when the texts box is
+               The note carries #ras-subscribed, each chosen edition's #ras-newsletter-… tag and, when the texts box is
                checked, #ras-texts: BoldTrail turns them into tags, which RAS reads. -->
           <form class="form" id="newsletter-form" data-lead-form="newsletter" aria-labelledby="newsletter-form-title" novalidate>
             <p class="text-muted newsletter-signup__note">All fields are required unless marked optional.</p>
@@ -109,18 +109,19 @@
               <label class="field__label" for="newsletter-email">Email</label>
               <input class="field__input" id="newsletter-email" name="email" type="email" autocomplete="email" required>
             </div>
-            <fieldset class="field-group" id="newsletter-edition">
-              <legend class="field__label">Which edition would you like?</legend>
+            <fieldset class="field-group" id="newsletter-edition" data-choice-group aria-describedby="newsletter-edition-hint">
+              <legend class="field__label">Which editions would you like?</legend>
+              <p class="field__hint" id="newsletter-edition-hint">Pick one or both.</p>
               <div class="choices">
                 <div class="choice">
-                  <input type="radio" name="edition" id="newsletter-edition-newton" value="newton" required>
+                  <input type="checkbox" name="edition" id="newsletter-edition-newton" value="newton">
                   <label class="choice__label" for="newsletter-edition-newton">
                     <span class="choice__title">Newton &amp; nearby</span>
                     <span class="choice__text">For buying or selling in Newton, Waltham, Watertown, Brighton, Allston, Brookline, Chestnut Hill, Needham, Wellesley or Natick: local market numbers, local events and open houses.</span>
                   </label>
                 </div>
                 <div class="choice">
-                  <input type="radio" name="edition" id="newsletter-edition-elsewhere" value="elsewhere" required>
+                  <input type="checkbox" name="edition" id="newsletter-edition-elsewhere" value="elsewhere">
                   <label class="choice__label" for="newsletter-edition-elsewhere">
                     <span class="choice__title">Everywhere else</span>
                     <span class="choice__text">For renting, buying or selling anywhere: renting and first-home tips, what mortgage rates are doing, and help finding a great agent wherever you live.</span>
