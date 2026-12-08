@@ -1,7 +1,7 @@
 /*
  * Lead forms → Cloudflare Worker → BoldTrail.
  * Full spec: docs/lead-capture.md (local only). Handles every
- * <form data-lead-form="contact|guide">.
+ * <form data-lead-form="contact|guide|newsletter">.
  *
  * - Validates fields in the browser and shows errors next to each field.
  * - Spam: drops submissions that fill the hidden "website" field or arrive
@@ -9,6 +9,8 @@
  * - Sends JSON to the Worker; success only when the reply has success === true.
  * - Guide forms: on success, hide the form, reveal [data-guide-unlock], and
  *   remember the unlock in this browser (localStorage).
+ * - Newsletter form: the note starts with the edition's sign-up line, whose
+ *   #hashtags BoldTrail turns into contact tags on purpose (see EDITIONS).
  * - Never put API tokens here. The Worker URL is the only integration value.
  */
 (function () {
@@ -19,11 +21,30 @@
   var TIMEOUT_MS = 20000;
   var DEAL_TYPES = ["buyer", "seller", "buyer,seller", "renter"];
 
+  // Newsletter editions (newsletter.html; Jared, 2026-12-08). BoldTrail turns
+  // each #word in a note into a tag on the contact, and RAS reads those tags to
+  // know who subscribed and to which edition. These are the ONLY # the site
+  // puts in a note on purpose; the context block below never carries one.
+  var EDITIONS = {
+    newton: {
+      captureMethod: "Newsletter Sign-up (Newton)",
+      note: "Newsletter sign-up: Newton edition. #ras-subscribed #ras-newsletter-newton",
+      thanks: "<p><strong>Thanks, you're signed up for the Newton &amp; nearby edition.</strong> It comes once a month, and you can unsubscribe any time.</p>"
+    },
+    elsewhere: {
+      captureMethod: "Newsletter Sign-up (Elsewhere)",
+      note: "Newsletter sign-up: Elsewhere edition. #ras-subscribed #ras-newsletter-elsewhere",
+      thanks: "<p><strong>Thanks, you're signed up for the Everywhere else edition.</strong> It comes once a month, and you can unsubscribe any time.</p>"
+    }
+  };
+  var TEXTS_TAG = " #ras-texts";   // added to the note only when "Text me too" is checked
+
   // Friendly names for ?from= values, used in capture_method / the lead note
   var PAGE_NAMES = {
     "index": "Home", "about": "About", "listings": "Search Homes",
     "resources": "Guides", "contact": "Contact", "404": "Page not found",
-    "fair-housing": "Fair Housing", "privacy": "Privacy Policy", "accessibility": "Accessibility"
+    "fair-housing": "Fair Housing", "privacy": "Privacy Policy", "accessibility": "Accessibility",
+    "newsletter": "Newsletter"
   };
 
   function pageName(slug) {
@@ -62,34 +83,57 @@
     last_name: "Please enter your last name.",
     email: "Please enter a valid email address, like name@example.com.",
     cell_phone_1: "Please enter a 10-digit phone number.",
-    consent: "Please check this box to continue."
+    consent: "Please check this box to continue.",
+    edition: "Please choose an edition."
   };
 
+  // Newsletter: the optional texts box ("Text me too"), never required
+  function wantsTexts(form) {
+    var box = form.querySelector('input[name="text_optin"]');
+    return !!(box && box.checked);
+  }
+
+  function chosenEdition(form) {
+    var radio = form.querySelector('input[name="edition"]:checked');
+    return radio ? EDITIONS[radio.value] || null : null;
+  }
+
+  // A radio group's error belongs to its fieldset, so it's read with the question
+  function errorOwner(input) {
+    return (input.type === "radio" && input.closest("fieldset[id]")) || input;
+  }
+
+  function hasError(input) {
+    return !!document.getElementById(errorOwner(input).id + "-error");
+  }
+
   function fieldError(form, input, message) {
-    var id = input.id + "-error";
+    var owner = errorOwner(input);
+    var group = owner !== input;
+    var id = owner.id + "-error";
     var err = document.getElementById(id);
     if (!message) {
       if (err) err.remove();
-      input.removeAttribute("aria-invalid");
-      var described = (input.getAttribute("aria-describedby") || "").replace(id, "").trim();
-      if (described) input.setAttribute("aria-describedby", described);
-      else input.removeAttribute("aria-describedby");
+      if (!group) input.removeAttribute("aria-invalid");
+      var described = (owner.getAttribute("aria-describedby") || "").replace(id, "").trim();
+      if (described) owner.setAttribute("aria-describedby", described);
+      else owner.removeAttribute("aria-describedby");
       return;
     }
     if (!err) {
       err = document.createElement("p");
       err.className = "field__error";
       err.id = id;
-      var container = input.closest(".field, .checkbox") || input.parentNode;
+      var container = group ? owner : (input.closest(".field, .checkbox") || input.parentNode);
       // For the checkbox row, put the error under the whole row
       if (container.classList.contains("checkbox")) container.after(err);
       else container.appendChild(err);
     }
     err.textContent = message;
-    input.setAttribute("aria-invalid", "true");
-    var ids = (input.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+    if (!group) input.setAttribute("aria-invalid", "true");
+    var ids = (owner.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
     if (ids.indexOf(id) === -1) ids.push(id);
-    input.setAttribute("aria-describedby", ids.join(" "));
+    owner.setAttribute("aria-describedby", ids.join(" "));
   }
 
   function checkField(form, input) {
@@ -97,6 +141,11 @@
     var value = (input.value || "").trim();
     var problem = "";
     if (name === "consent") problem = input.checked ? "" : MESSAGES.consent;
+    else if (input.type === "radio") {
+      var picked = name === "edition" ? chosenEdition(form)
+        : form.querySelector('input[type="radio"][name="' + name + '"]:checked');
+      problem = picked ? "" : (MESSAGES[name] || "Please choose one.");
+    }
     else if (input.required && !value) problem = MESSAGES[name] || "This field is required.";
     else if (name === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) problem = MESSAGES.email;
     else if (name === "cell_phone_1" && value && normalizePhone(value).length !== 10) problem = MESSAGES.cell_phone_1;
@@ -107,8 +156,14 @@
   function validate(form) {
     var inputs = form.querySelectorAll("input[required], select[required], textarea[required]");
     var firstBad = null;
+    var groups = {};
     for (var i = 0; i < inputs.length; i++) {
-      if (!checkField(form, inputs[i]) && !firstBad) firstBad = inputs[i];
+      var input = inputs[i];
+      if (input.type === "radio") {   // check each radio group once
+        if (groups[input.name]) continue;
+        groups[input.name] = true;
+      }
+      if (!checkField(form, input) && !firstBad) firstBad = input;
     }
     if (firstBad) firstBad.focus();
     return !firstBad;
@@ -146,11 +201,28 @@
       first_name: get("first_name"),
       last_name: get("last_name"),
       email: get("email"),
-      cell_phone_1: normalizePhone(get("cell_phone_1")),
-      email_optin: 1,
-      phone_on: 1,
-      text_on: 1
+      cell_phone_1: normalizePhone(get("cell_phone_1"))
     };
+
+    if (kind === "newsletter") {
+      // Signing up is the email opt-in. Texts are opt-in only through the
+      // optional "Text me too" box (its label is the newsletter text-message
+      // consent in docs/consent-text.md). text_on is sent as false otherwise,
+      // so BoldTrail never assumes it. The phone is required on this form.
+      var edition = chosenEdition(form);   // validate() made sure there is one
+      var texts = wantsTexts(form);
+      payload.email_optin = true;
+      payload.text_on = texts;
+      payload.source = "newsletter_signup";
+      payload.capture_method = edition.captureMethod;
+      payload.message = edition.note + (texts ? TEXTS_TAG : "") + "\n\n" + contextBlock();
+      return payload;
+    }
+
+    // Contact form and guide gate: their required consent box sets all three opt-ins
+    payload.email_optin = 1;
+    payload.phone_on = 1;
+    payload.text_on = 1;
 
     if (kind === "guide") {
       var title = form.getAttribute("data-guide-title") || "Guide";
@@ -193,7 +265,9 @@
     box.className = "alert alert--success";
     box.setAttribute("role", "status");
     box.setAttribute("tabindex", "-1");
-    box.innerHTML = "<p><strong>Thanks, your message is on its way.</strong> I'll be in touch soon.</p>";
+    var edition = kind === "newsletter" ? chosenEdition(form) : null;
+    box.innerHTML = edition ? edition.thanks
+      : "<p><strong>Thanks, your message is on its way.</strong> I'll be in touch soon.</p>";
     form.replaceWith(box);
     box.focus();
   }
@@ -281,9 +355,13 @@
       }
     });
     form.addEventListener("change", function (e) {
-      if (e.target.type === "checkbox" && e.target.getAttribute("aria-invalid") === "true") {
-        checkField(e.currentTarget, e.target);
+      var f = e.currentTarget;
+      var t = e.target;
+      if (t.type === "checkbox" && t.getAttribute("aria-invalid") === "true") {
+        checkField(f, t);
       }
+      // A radio group with an error clears once an option is chosen
+      if (t.type === "radio" && hasError(t)) checkField(f, t);
     });
     form.addEventListener("submit", onSubmit);
 
