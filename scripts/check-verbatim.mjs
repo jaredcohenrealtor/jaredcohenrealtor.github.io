@@ -12,7 +12,9 @@
 //   2. Analytics: every code line of docs/analytics.md appears exactly once on
 //      every published page. (The style guide and guide template live in the
 //      local-only internal/ folder and aren't checked.)
-//   3. Consent text: each form's consent label equals docs/consent-text.md.
+//   3. Consent text: each form's consent label equals its part of
+//      docs/consent-text.md: the lead-form consent (contact form, guide gates), or
+//      the newsletter's text-message consent (its optional texts box).
 //   4. Legal text: fair-housing.html, accessibility.html and the footer's MLSPIN
 //      block match docs/legal/*.md word for word. privacy.html is ADAPTED from the
 //      Castles Unlimited policy (owner's choice 2026-10-03), so instead it must name
@@ -69,13 +71,29 @@ if (has("docs/analytics.md")) {
 } else skip("docs/analytics.md missing");
 
 // 3. Consent text --------------------------------------------------------
+// docs/consent-text.md holds the lead-form consent first (everything before the
+// first "## " heading), then one "## <name>" section per other consent, whose
+// verbatim text follows its "---" line. A label for="…text-consent…" is the
+// newsletter's texts box: it must equal the "Newsletter text-message consent"
+// section and link "Privacy Policy" to /privacy.html. Every other
+// for="…consent…" label must equal the lead-form text. Inline tags (a link,
+// bold) add no space, just as on screen.
 console.log("Consent text");
 if (has("docs/consent-text.md")) {
-  const src = text(read("docs/consent-text.md"));
+  const parts = read("docs/consent-text.md").split(/^## /m);
+  const sources = { lead: text(parts[0]) };
+  const textsPart = parts.find((s) => s.startsWith("Newsletter text-message consent"));
+  if (textsPart) sources.texts = text(textsPart.split(/^---$/m).slice(1).join(" ").replace(/\*\*|\[|\]\([^)]*\)/g, ""));
+  const labelText = (html) => text(html.replace(/<\/?(?:a|strong|em|b|i|span)\b[^>]*>/g, ""));
   for (const p of pages) {
-    const m = read(p).match(/<label class="checkbox__label" for="[^"]*consent[^"]*">([\s\S]*?)<\/label>/);
-    if (!m) continue;
-    text(m[1]) === src ? ok(p) : fail(`${p}: consent label differs from docs/consent-text.md`);
+    for (const m of read(p).matchAll(/<label class="checkbox__label" for="([^"]*consent[^"]*)">([\s\S]*?)<\/label>/g)) {
+      const kind = m[1].includes("text-consent") ? "texts" : "lead";
+      const name = kind === "texts" ? `${p} (text-message consent)` : p;
+      if (!sources[kind]) fail(`${name}: docs/consent-text.md has no "Newsletter text-message consent" section`);
+      else if (labelText(m[2]) !== sources[kind]) fail(`${name}: consent label differs from docs/consent-text.md`);
+      else if (kind === "texts" && !/<a href="\/privacy\.html">Privacy Policy<\/a>/.test(m[2])) fail(`${name}: "Privacy Policy" must link to /privacy.html`);
+      else ok(name);
+    }
   }
 } else skip("docs/consent-text.md missing");
 

@@ -84,11 +84,10 @@
     email: "Please enter a valid email address, like name@example.com.",
     cell_phone_1: "Please enter a 10-digit phone number.",
     consent: "Please check this box to continue.",
-    edition: "Please choose an edition.",
-    text_phone: "Please enter a 10-digit mobile number for texts."
+    edition: "Please choose an edition."
   };
 
-  // Newsletter: "Text me too" (optional) makes the phone number necessary
+  // Newsletter: the optional texts box ("Text me too"), never required
   function wantsTexts(form) {
     var box = form.querySelector('input[name="text_optin"]');
     return !!(box && box.checked);
@@ -150,15 +149,12 @@
     else if (input.required && !value) problem = MESSAGES[name] || "This field is required.";
     else if (name === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) problem = MESSAGES.email;
     else if (name === "cell_phone_1" && value && normalizePhone(value).length !== 10) problem = MESSAGES.cell_phone_1;
-    else if (name === "cell_phone_1" && !value && wantsTexts(form)) problem = MESSAGES.text_phone;
     fieldError(form, input, problem);
     return !problem;
   }
 
   function validate(form) {
-    // Required fields, plus phone fields even when optional (a number that's
-    // given must be 10 digits, and "Text me too" needs one)
-    var inputs = form.querySelectorAll('input[required], select[required], textarea[required], input[type="tel"]');
+    var inputs = form.querySelectorAll("input[required], select[required], textarea[required]");
     var firstBad = null;
     var groups = {};
     for (var i = 0; i < inputs.length; i++) {
@@ -209,11 +205,12 @@
     };
 
     if (kind === "newsletter") {
-      // Signing up is the email opt-in. Texts are opt-in only through "Text me
-      // too" (its label is the site's verbatim consent text) and need a number.
-      // text_on is sent as false otherwise, so BoldTrail never assumes it.
+      // Signing up is the email opt-in. Texts are opt-in only through the
+      // optional "Text me too" box (its label is the newsletter text-message
+      // consent in docs/consent-text.md). text_on is sent as false otherwise,
+      // so BoldTrail never assumes it. The phone is required on this form.
       var edition = chosenEdition(form);   // validate() made sure there is one
-      var texts = wantsTexts(form) && payload.cell_phone_1.length === 10;
+      var texts = wantsTexts(form);
       payload.email_optin = true;
       payload.text_on = texts;
       payload.source = "newsletter_signup";
@@ -365,11 +362,6 @@
       }
       // A radio group with an error clears once an option is chosen
       if (t.type === "radio" && hasError(t)) checkField(f, t);
-      // Unchecking "Text me too" makes the phone optional again
-      if (t.name === "text_optin") {
-        var phone = f.querySelector('input[name="cell_phone_1"]');
-        if (phone && phone.getAttribute("aria-invalid") === "true") checkField(f, phone);
-      }
     });
     form.addEventListener("submit", onSubmit);
 
