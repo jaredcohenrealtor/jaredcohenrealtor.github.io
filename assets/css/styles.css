@@ -1287,6 +1287,72 @@ a.chip:focus-visible { outline-offset: 3px; }
   color: var(--color-text-muted);
 }
 
+/* Field group: a fieldset whose question is its legend (a set of radio
+   choices, or a checkbox with its own heading). No browser border. */
+.field-group {
+  min-width: 0;   /* fieldsets otherwise refuse to shrink on narrow phones */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-group > legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+/* Radio choices: each option is a bordered box with a title and a short
+   description. The label stretches over the whole box, so a tap anywhere
+   picks it; the chosen box turns royal. */
+.choices { display: grid; gap: var(--space-3); }
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--navy-50);   /* 3:1+ non-text contrast, like fields */
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.choice:hover { border-color: var(--navy); }
+
+.choice:has(input:checked) {
+  border-color: var(--royal);
+  background: var(--royal-10);
+  box-shadow: inset 0 0 0 1px var(--royal);
+}
+
+.choice:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.choice input:focus-visible { outline: none; }
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--royal);
+}
+
+.choice__label { cursor: pointer; }
+.choice__label::after { content: ""; position: absolute; inset: 0; }
+
+.choice__title {
+  display: block;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.choice__text {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
 /* Honeypot spam trap — hidden from people, visible to bots */
 .hp-field {
   position: absolute !important;
@@ -2021,6 +2087,12 @@ a.chip:focus-visible { outline-offset: 3px; }
 .contact-details__social { margin-left: calc(-1 * var(--space-2)); color: var(--royal); }
 /* the shared .social hover is meant for dark backgrounds */
 .contact-details__social a:hover { background: var(--royal-10); color: var(--navy); }
+
+/* ---- newsletter.html -------------------------------------------------- */
+.newsletter-signup { height: auto; border-top: 3px solid var(--royal); box-shadow: var(--shadow-lg); }
+.newsletter-signup__heading { font-size: var(--text-xl); margin-bottom: var(--space-2); }
+.newsletter-signup__note { margin: 0; font-size: var(--text-sm); }
+.newsletter-signup__unsubscribe { margin-top: var(--space-3); }
 
 /* ---- 404.html --------------------------------------------------------- */
 .not-found .cutout-arch { width: min(100%, 16rem); }
