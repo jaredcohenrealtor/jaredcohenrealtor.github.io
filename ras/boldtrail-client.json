@@ -1,0 +1,18 @@
+{
+  "client_id": "https://www.jaredcohenrealtor.com/ras/boldtrail-client.json",
+  "client_name": "RAS (Jared Cohen's assistant)",
+  "client_uri": "https://www.jaredcohenrealtor.com/",
+  "redirect_uris": [
+    "http://localhost/callback",
+    "http://127.0.0.1/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "scope": "mcp:access crm:listings:read"
+}
