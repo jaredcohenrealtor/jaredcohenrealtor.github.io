@@ -1301,9 +1301,9 @@ a.chip:focus-visible { outline-offset: 3px; }
   padding: 0;
 }
 
-/* Radio choices: each option is a bordered box with a title and a short
-   description. The label stretches over the whole box, so a tap anywhere
-   picks it; the chosen box turns royal. */
+/* Choices (radio or checkbox): each option is a bordered box with a title and
+   a short description. The label stretches over the whole box, so a tap
+   anywhere picks it; a chosen box turns royal. */
 .choices { display: grid; gap: var(--space-3); }
 
 .choice {

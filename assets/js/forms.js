@@ -9,8 +9,9 @@
  * - Sends JSON to the Worker; success only when the reply has success === true.
  * - Guide forms: on success, hide the form, reveal [data-guide-unlock], and
  *   remember the unlock in this browser (localStorage).
- * - Newsletter form: the note starts with the edition's sign-up line, whose
- *   #hashtags BoldTrail turns into contact tags on purpose (see EDITIONS).
+ * - Newsletter form: one or both editions (checkboxes). The note starts with
+ *   their sign-up line, whose #hashtags BoldTrail turns into contact tags on
+ *   purpose (see EDITIONS).
  * - Never put API tokens here. The Worker URL is the only integration value.
  */
 (function () {
@@ -36,6 +37,12 @@
       note: "Newsletter sign-up: Elsewhere edition. #ras-subscribed #ras-newsletter-elsewhere",
       thanks: "<p><strong>Thanks, you're signed up for the Everywhere else edition.</strong> It comes once a month, and you can unsubscribe any time.</p>"
     }
+  };
+  // Both editions (Jared, 2026-12-08: people may pick both): both tags, one line
+  var BOTH_EDITIONS = {
+    captureMethod: "Newsletter Sign-up (Newton + Elsewhere)",
+    note: "Newsletter sign-up: Newton and Elsewhere editions. #ras-subscribed #ras-newsletter-newton #ras-newsletter-elsewhere",
+    thanks: "<p><strong>Thanks, you're signed up for both editions</strong>, Newton &amp; nearby and Everywhere else. Each comes once a month, and you can unsubscribe any time.</p>"
   };
   var TEXTS_TAG = " #ras-texts";   // added to the note only when "Text me too" is checked
 
@@ -84,7 +91,7 @@
     email: "Please enter a valid email address, like name@example.com.",
     cell_phone_1: "Please enter a 10-digit phone number.",
     consent: "Please check this box to continue.",
-    edition: "Please choose an edition."
+    edition: "Please choose at least one edition."
   };
 
   // Newsletter: the optional texts box ("Text me too"), never required
@@ -93,14 +100,31 @@
     return !!(box && box.checked);
   }
 
-  function chosenEdition(form) {
-    var radio = form.querySelector('input[name="edition"]:checked');
-    return radio ? EDITIONS[radio.value] || null : null;
+  // The editions ticked, in page order: ["newton"], ["elsewhere"] or both
+  function chosenEditions(form) {
+    var boxes = form.querySelectorAll('input[name="edition"]:checked');
+    var keys = [];
+    for (var i = 0; i < boxes.length; i++) {
+      if (EDITIONS[boxes[i].value]) keys.push(boxes[i].value);
+    }
+    return keys;
   }
 
-  // A radio group's error belongs to its fieldset, so it's read with the question
+  // What a sign-up says about its editions: capture method, note line, thanks
+  function editionInfo(keys) {
+    if (keys.length > 1) return BOTH_EDITIONS;
+    return keys.length ? EDITIONS[keys[0]] : null;
+  }
+
+  // A fieldset of checkboxes where at least one must be ticked (the editions)
+  function choiceGroup(input) {
+    return input.closest ? input.closest("fieldset[data-choice-group]") : null;
+  }
+
+  // A radio group's (or choice group's) error belongs to its fieldset, so it's
+  // read with the question
   function errorOwner(input) {
-    return (input.type === "radio" && input.closest("fieldset[id]")) || input;
+    return ((input.type === "radio" || choiceGroup(input)) && input.closest("fieldset[id]")) || input;
   }
 
   function hasError(input) {
@@ -141,9 +165,9 @@
     var value = (input.value || "").trim();
     var problem = "";
     if (name === "consent") problem = input.checked ? "" : MESSAGES.consent;
+    else if (name === "edition") problem = chosenEditions(form).length ? "" : MESSAGES.edition;
     else if (input.type === "radio") {
-      var picked = name === "edition" ? chosenEdition(form)
-        : form.querySelector('input[type="radio"][name="' + name + '"]:checked');
+      var picked = form.querySelector('input[type="radio"][name="' + name + '"]:checked');
       problem = picked ? "" : (MESSAGES[name] || "Please choose one.");
     }
     else if (input.required && !value) problem = MESSAGES[name] || "This field is required.";
@@ -154,12 +178,14 @@
   }
 
   function validate(form) {
-    var inputs = form.querySelectorAll("input[required], select[required], textarea[required]");
+    var inputs = form.querySelectorAll("input, select, textarea");
     var firstBad = null;
     var groups = {};
-    for (var i = 0; i < inputs.length; i++) {
+    for (var i = 0; i < inputs.length; i++) {   // in page order, so the first problem gets focus
       var input = inputs[i];
-      if (input.type === "radio") {   // check each radio group once
+      var grouped = (input.type === "radio" && input.required) || choiceGroup(input);
+      if (!input.required && !grouped) continue;
+      if (grouped) {   // check each radio or choice group once
         if (groups[input.name]) continue;
         groups[input.name] = true;
       }
@@ -209,7 +235,7 @@
       // optional "Text me too" box (its label is the newsletter text-message
       // consent in docs/consent-text.md). text_on is sent as false otherwise,
       // so BoldTrail never assumes it. The phone is required on this form.
-      var edition = chosenEdition(form);   // validate() made sure there is one
+      var edition = editionInfo(chosenEditions(form));   // validate() made sure there's at least one
       var texts = wantsTexts(form);
       payload.email_optin = true;
       payload.text_on = texts;
@@ -265,7 +291,7 @@
     box.className = "alert alert--success";
     box.setAttribute("role", "status");
     box.setAttribute("tabindex", "-1");
-    var edition = kind === "newsletter" ? chosenEdition(form) : null;
+    var edition = kind === "newsletter" ? editionInfo(chosenEditions(form)) : null;
     box.innerHTML = edition ? edition.thanks
       : "<p><strong>Thanks, your message is on its way.</strong> I'll be in touch soon.</p>";
     form.replaceWith(box);
@@ -360,8 +386,8 @@
       if (t.type === "checkbox" && t.getAttribute("aria-invalid") === "true") {
         checkField(f, t);
       }
-      // A radio group with an error clears once an option is chosen
-      if (t.type === "radio" && hasError(t)) checkField(f, t);
+      // A radio or choice group with an error clears once an option is chosen
+      if ((t.type === "radio" || choiceGroup(t)) && hasError(t)) checkField(f, t);
     });
     form.addEventListener("submit", onSubmit);
 
