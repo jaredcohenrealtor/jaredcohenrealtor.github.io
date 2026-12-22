@@ -37,6 +37,8 @@
   <script src="/assets/js/guides-strip.js" defer></script>
   <script src="/assets/js/embeds.js" defer></script>
   <script src="/assets/js/instagram.js" defer></script>
+  <script src="/assets/js/listing-cards.js" defer></script>
+  <script src="/assets/js/featured.js" defer></script>
 
   <!-- Structured data for search engines (schema.org RealEstateAgent).
        Address = Castles Unlimited office (owner's choice; broker to confirm).
@@ -162,6 +164,19 @@
             <iframe style="width: 960px; height:300px;" src="https://jaredcohen.exprealty.com/wide.php" allowtransparency="true" frameBorder="0" title="Property search" loading="lazy"> </iframe>
           </template>
         </div>
+      </div>
+    </section>
+
+    <!-- Featured homes: Castles Unlimited team listings shown with written consent (owner 2026-12-22).
+         featured.js fills it from /assets/data/featured.json; it stays hidden while that list is empty. -->
+    <section class="section section--tint featured-homes" aria-labelledby="featured-title" data-featured hidden>
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">From my team</span>
+          <h2 id="featured-title">Featured homes</h2>
+          <p class="text-muted">Homes my Castles Unlimited teammates have on the market now. Ask me about any of them, or about what's coming up next.</p>
+        </div>
+        <div class="listing-grid" data-featured-list data-heading-level="3"></div>
       </div>
     </section>
 

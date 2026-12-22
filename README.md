@@ -29,6 +29,7 @@ Always use the server rather than double-clicking an `.html` file, because the s
 | Turn the scroll-in animation on or off for a block | Add or remove `data-reveal` on it (or `data-reveal-stagger` on a list). Visitors who turn on "reduce motion" never see animation. |
 | Change the domain (e.g. to a custom domain) | Edit `domain` in `site.config.json`, run `npm run set-domain`, then add the domain to the Cloudflare Worker's allowed origins |
 | Check everything before publishing | `npm run validate`, or ask Claude: `/check-site` |
+| Add, update or remove a featured home | `assets/data/featured.json` (see "Featured homes" below) |
 
 ## Folders
 
@@ -45,6 +46,24 @@ Always use the server rather than double-clicking an `.html` file, because the s
 
 Work happens on the `dev` branch. GitHub Pages publishes only `main`, so merging `dev` into `main` is what makes changes live.
 Merge into `main` only when you're ready to publish.
+
+## Featured homes
+
+The "Featured homes" section (Home and Search Homes) shows Castles Unlimited team listings from
+`assets/data/featured.json`. It stays hidden while that list is empty.
+
+- **Only with written consent.** MLS PIN Rules §2.8 require the listing broker's prior written consent to advertise
+  another agent's listing. Get a written OK from the listing agent and eXp (photos included) before adding one, and
+  keep the emails.
+- **Each entry** needs: `mls`, `status` (exactly as in the MLS, e.g. "Active", "Under Agreement"), `type`, `price`
+  (a number), `street`, `unit` (if any), `town`, `state`, `zip`, `beds`, `baths` (or `bathsFull` + `bathsHalf`),
+  `sqft`, `agent`, `office` ("Castles Unlimited, eXp Realty"), `consent` (the date of the written OK), `updated`,
+  and optionally `photo` (an image made by `npm run images` with 400 and 800 widths, e.g.
+  `"places/featured-12-sample-road"`).
+- **Keep it current:** update or remove a listing within 3 days of any change in the MLS. A listing whose status
+  isn't active or under agreement (e.g. "Sold") is hidden automatically, and so is one missing a required detail or
+  its consent date.
+- "Ask about this home" opens the contact form with the MLS number in the message and in the BoldTrail note.
 
 ## Lead forms
 
