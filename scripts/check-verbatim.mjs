@@ -6,9 +6,10 @@
 // that check is skipped with a note rather than failing.
 //
 // Checks:
-//   1. Embeds: every <iframe>/<script> line in docs/boldtrail-embeds.md and
-//      docs/instagram-feed.md appears on listings.html / index.html. The only
-//      allowed additions are title="…" and loading="lazy" (owner-approved).
+//   1. Embeds: every <iframe>/<script> line in docs/boldtrail-embeds.md
+//      appears on listings.html / index.html. The only allowed additions are
+//      title="…" and loading="lazy" (owner-approved). (The Instagram grid is
+//      the site's own code since 2026-12-22, so it has no snippet to check.)
 //   2. Analytics: every code line of docs/analytics.md appears exactly once on
 //      every published page. (The style guide and guide template live in the
 //      local-only internal/ folder and aren't checked.)
@@ -44,15 +45,15 @@ const mdBody = (md) => text(md.replace(/<!--[\s\S]*?-->/g, "").split(/^---$/m).s
 
 // 1. Embeds --------------------------------------------------------------
 console.log("Embeds");
-if (has("docs/boldtrail-embeds.md") && has("docs/instagram-feed.md")) {
-  const doc = read("docs/boldtrail-embeds.md") + "\n" + read("docs/instagram-feed.md");
+if (has("docs/boldtrail-embeds.md")) {
+  const doc = read("docs/boldtrail-embeds.md");
   const site = (read("listings.html") + read("index.html"))
     .replace(/ title="(Property search|Home value estimate)"/g, "")
     .replace(/ loading="lazy"(?=[^<]*<\/iframe>)/g, "");
   for (const line of doc.split("\n").map((l) => l.trim()).filter((l) => /<(iframe|script)/.test(l))) {
     site.includes(line) ? ok(line.slice(0, 70)) : fail("not verbatim: " + line.slice(0, 70));
   }
-} else skip("docs/boldtrail-embeds.md or docs/instagram-feed.md missing");
+} else skip("docs/boldtrail-embeds.md missing");
 
 // 2. Analytics -----------------------------------------------------------
 console.log("Analytics");

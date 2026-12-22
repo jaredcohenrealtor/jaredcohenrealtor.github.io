@@ -1436,6 +1436,57 @@ a.chip:focus-visible { outline-offset: 3px; }
 .social a:hover { background: rgb(255 255 255 / 0.12); color: inherit; transform: translateY(-2px); }
 .social svg { width: 20px; height: 20px; fill: currentColor; }
 
+/* ---- Instagram grid (filled by instagram.js; hidden until posts load) -- */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 3 columns on phones, 4 from 40em, 6 from 62.5em. instagram.js shows at
+   most two FULL rows (keep its COLUMNS breakpoints in sync with these). */
+@media (min-width: 40em) {
+  .ig-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+}
+@media (min-width: 62.5em) {
+  .ig-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+}
+
+.ig-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--royal-10);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 300ms var(--ease-out);
+}
+
+.ig-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.ig-tile:hover { box-shadow: var(--shadow-md); }
+.ig-tile:hover img { transform: scale(1.05); }
+
+/* Reel / carousel marker in the top-right corner */
+.ig-tile__badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--white);
+  filter: drop-shadow(0 1px 2px rgb(12 15 36 / 0.6));
+}
+
 
 /* =========================================================================
    5. HEADER & FOOTER  (markup lives in /partials/)
@@ -1950,6 +2001,7 @@ a.chip:focus-visible { outline-offset: 3px; }
 .carousel-btn.is-paused .icon-pause { display: none; }
 
 .instagram__profile { margin-top: var(--space-5); }
+.ig-grid:not([hidden]) + .instagram__profile { margin-top: var(--space-6); }
 
 /* ---- legal pages (fair-housing, privacy, accessibility) ---------------- */
 .legal-page h1 { font-size: var(--text-2xl); }

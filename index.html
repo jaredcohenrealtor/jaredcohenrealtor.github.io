@@ -36,6 +36,7 @@
   <script src="/assets/js/guides-render.js" defer></script>
   <script src="/assets/js/guides-strip.js" defer></script>
   <script src="/assets/js/embeds.js" defer></script>
+  <script src="/assets/js/instagram.js" defer></script>
 
   <!-- Structured data for search engines (schema.org RealEstateAgent).
        Address = Castles Unlimited office (owner's choice; broker to confirm).
@@ -336,14 +337,10 @@
           <h2 id="instagram-title">Follow along on Instagram</h2>
           <p class="text-muted">Check out my Instagram for my latest open houses, real estate tips, and community events around Newton and the nearby towns.</p>
         </div>
-        <div data-embed="instagram">
-          <!-- SnapWidget embed: copied VERBATIM from docs/instagram-feed.md.
-               Only addition (owner-approved 2026-10-03): loading="lazy" (it's below the fold). -->
-          <!-- SnapWidget -->
-          <script src="https://snapwidget.com/js/snapwidget.js"></script>
-          <!-- [html-validate-disable-next no-unknown-elements, no-deprecated-attr] -->
-          <iframe src="https://snapwidget.com/embed/1131613" class="snapwidget-widget" allowtransparency="true" frameborder="0" scrolling="no" style="border:none; overflow:hidden;  width:100%; " title="Instagram Posts" loading="lazy"></iframe>
-        </div>
+        <!-- Latest posts, rendered by instagram.js from the Cloudflare Worker's copy of the
+             Instagram Graph API feed (owner 2026-12-22: no third-party widget). It stays
+             hidden if the feed can't load; the profile link below is always there. -->
+        <ul class="ig-grid" data-ig-feed hidden></ul>
         <!-- The older headshot is Jared's social-media profile photo, so it appears here (owner's choice 2026-10-03) -->
         <a class="profile-link instagram__profile" href="https://www.instagram.com/jaredcohenrealtor" target="_blank" rel="noopener">
           <img class="avatar" src="/assets/images/headshots/headshot-400.webp" width="400" height="533" loading="lazy" alt="">
