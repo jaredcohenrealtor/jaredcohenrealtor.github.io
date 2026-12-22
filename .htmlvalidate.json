@@ -5,6 +5,7 @@
     "no-inline-style": "off",
     "void-style": "off",
     "no-trailing-whitespace": "off",
-    "require-sri": "off"
+    "require-sri": "off",
+    "form-dup-name": ["error", { "shared": ["radio", "checkbox", "button", "reset", "submit"] }]
   }
 }
