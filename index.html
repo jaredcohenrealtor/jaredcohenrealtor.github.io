@@ -39,6 +39,7 @@
   <script src="/assets/js/instagram.js" defer></script>
   <script src="/assets/js/listing-cards.js" defer></script>
   <script src="/assets/js/featured.js" defer></script>
+  <script src="/assets/js/site-search.js" defer></script>
 
   <!-- Structured data for search engines (schema.org RealEstateAgent).
        Address = Castles Unlimited office (owner's choice; broker to confirm).
@@ -148,7 +149,38 @@
           <h2 id="search-title">Search homes in Newton and the <em>neighborhoods beyond</em></h2>
           <p class="text-muted">Browse listings by town, price, and home type. Pick a town below to see what's available right now.</p>
         </div>
-        <div class="embed-card">
+        <!-- The site's own quick search (site-search.js shows it, instead of the widget below,
+             only while the MLS PIN data is fresh). It opens listings.html with these filters. -->
+        <form class="quick-search" action="/listings.html" method="get" role="search" aria-label="Search homes for sale" data-quick-search hidden>
+          <div class="field">
+            <label class="field__label" for="quick-town">Town</label>
+            <select class="field__select" id="quick-town" name="town">
+              <option value="">All towns</option>
+              <option>Newton</option><option>Needham</option><option>Brookline</option>
+              <option>Chestnut Hill</option><option>Natick</option><option>Waltham</option>
+              <option>Brighton</option><option>Allston</option><option>Watertown</option><option>Wellesley</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="quick-max">Max price</label>
+            <select class="field__select" id="quick-max" name="max">
+              <option value="">No max</option>
+              <option value="500000">$500,000</option><option value="750000">$750,000</option>
+              <option value="1000000">$1,000,000</option><option value="1500000">$1,500,000</option>
+              <option value="2000000">$2,000,000</option><option value="3000000">$3,000,000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="quick-beds">Beds</label>
+            <select class="field__select" id="quick-beds" name="beds">
+              <option value="">Any</option><option value="2">2+</option><option value="3">3+</option>
+              <option value="4">4+</option><option value="5">5+</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Search homes</button>
+        </form>
+
+        <div class="embed-card" data-search-fallback>
           <div class="embed embed--search" data-embed="home-search" id="home-search"></div>
 
           <!-- BoldTrail widgets: copied VERBATIM from docs/boldtrail-embeds.md.
@@ -202,7 +234,7 @@
              Jared's eXp search site (owner's choice 2026-10-03; URLs listed in CLAUDE.md). -->
         <div class="towns" data-reveal>
           <h3 class="towns__title">Homes for sale by town</h3>
-          <p class="text-muted">Each town opens its live listings and local market stats on my full search site.</p>
+          <p class="text-muted" data-town-hint>Each town opens its live listings and local market stats on my full search site.</p>
           <ul class="town-tiles" data-reveal-stagger>
             <li><a class="town-tile town-tile--primary" href="https://jaredcohen.exprealty.com/areas/newton/ma" target="_blank" rel="noopener"><span class="town-tile__name">Newton</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/needham/ma" target="_blank" rel="noopener"><span class="town-tile__name">Needham</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>

@@ -10,7 +10,9 @@
     "validate": "node scripts/validate.mjs",
     "set-domain": "node scripts/set-domain.mjs",
     "brand": "node scripts/make-brand-assets.mjs",
-    "check:verbatim": "node scripts/check-verbatim.mjs"
+    "check:verbatim": "node scripts/check-verbatim.mjs",
+    "idx": "node scripts/idx-import.mjs",
+    "test:idx": "node scripts/test-idx-import.mjs"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4",

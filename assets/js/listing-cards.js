@@ -19,6 +19,8 @@
  *     headingLevel: 3,         // the title's heading level (default 3)
  *     photo: { src, srcset, sizes } // optional; decorative (alt="")
  *   })
+ *
+ * Also shared: ListingCards.API, MAX_AGE_MS, AREAS and photoUrl().
  */
 (function () {
   "use strict";
@@ -147,7 +149,25 @@
     return article;
   }
 
+  // Listing photos (search data only; featured homes use the site's own
+  // images). MLS PIN serves them from its Media Server. ASSUMPTION
+  // (2026-12-22): hotlinking is allowed and photo numbers start at 0; both
+  // are waiting on MLS PIN Data Services' answer. If photos must be copied,
+  // the importer copies them to R2 and only this function changes.
+  function photoUrl(l, n, width) {
+    var w = width || 800;
+    return "https://media.mlspin.com/photo.aspx?mls=" + encodeURIComponent(l.mls) +
+      "&n=" + (n || 0) + "&w=" + w + "&h=" + Math.round(w * 2 / 3);
+  }
+
   window.ListingCards = {
+    // The Cloudflare Worker that serves the site's data (and takes the forms)
+    API: "https://jared-realtor-leads.jaredcohenrealtor.workers.dev",
+    // MLS PIN Rules 10.3(c)(v): listing data at most 3 days old
+    MAX_AGE_MS: 72 * 3600 * 1000,
+    // The service area, in the site's usual order (CLAUDE.md "Brand facts")
+    AREAS: ["Newton", "Needham", "Brookline", "Chestnut Hill", "Natick", "Waltham", "Brighton", "Allston", "Watertown", "Wellesley"],
+    photoUrl: photoUrl,
     card: card,
     address: address,
     place: place,
