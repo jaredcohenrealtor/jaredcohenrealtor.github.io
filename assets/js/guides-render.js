@@ -2,9 +2,9 @@
  * Renders guide cards from guides-data.js (window.GUIDES) into any element
  * with a data-guides-list attribute, newest first.
  *
- *   <div class="grid grid--4" data-guides-list data-limit="4"></div>
+ *   <div class="grid grid--3" data-guides-list data-limit="3"></div>
  *
- * data-limit is optional (the homepage uses 4; resources.html shows all).
+ * data-limit is optional (the homepage uses 3; resources.html shows all).
  * data-heading-level is optional (default 3): the card titles' heading level, so
  * the outline stays correct (h2 on resources.html, where cards sit under the h1).
  * With fewer guides than the limit, it shows however many exist.
@@ -18,17 +18,15 @@
     return b.date.localeCompare(a.date);
   });
 
-  var dateFormat = new Intl.DateTimeFormat("en-US", {
-    year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
-  });
-  // A guide that prints only a month has a "YYYY-MM" date
+  // Cards always show "Month YYYY" (e.g. "September 2026"), whether the data
+  // has a full date (YYYY-MM-DD) or only a month (YYYY-MM, a guide that
+  // prints only a month). The <time datetime> keeps the exact value.
   var monthFormat = new Intl.DateTimeFormat("en-US", {
     year: "numeric", month: "long", timeZone: "UTC"
   });
 
   function formatDate(date) {
-    if (date.length === 7) return monthFormat.format(new Date(date + "-01T00:00:00Z"));
-    return dateFormat.format(new Date(date + "T00:00:00Z"));
+    return monthFormat.format(new Date(date.slice(0, 7) + "-01T00:00:00Z"));
   }
 
   function media(guide) {

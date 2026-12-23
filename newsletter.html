@@ -60,12 +60,13 @@
         <li><a href="/contact.html">Contact</a></li>
       </ul>
       <p>Jared Cohen, MA REALTOR® · Castles Unlimited team, brokered by eXp Realty · <a href="tel:+16176583035">617&#8209;658&#8209;3035</a> · <a href="mailto:jared.cohen@exprealty.com">jared.cohen@exprealty.com</a></p>
+      <p>Castles Unlimited, Inc., 837 Beacon Street, Newton, MA 02459 · MA Real Estate Salesperson License #24010203&#8209;RE&#8209;S · Serving Newton, Needham, Brookline, Chestnut Hill, Natick, Waltham, Brighton, Allston, Watertown and Wellesley</p>
       <p>Equal Housing Opportunity · <a href="/fair-housing.html">Fair Housing Statement</a></p>
     </div>
   </noscript>
 
   <main id="main">
-    <!-- Not in the menu or footer on purpose: Jared shares this page's link directly (2026-12-08).
+    <!-- Linked from the footer since 2026-12-23 (before that, Jared only shared the link directly; 2026-12-08).
          Hero: the photo shows on desktop only (hero--compact), so phones reach the form sooner. -->
     <section class="hero hero--compact" aria-labelledby="newsletter-title">
       <div class="container hero__inner">
@@ -75,12 +76,18 @@
           <p class="lead">One short email a month, in two editions. Pick the one that matches your plans, or both.</p>
         </div>
         <div class="hero__media">
+          <!-- Desktop only: the <source> loads the photo promptly at 56em and up (where .hero--compact shows it);
+               below that the img keeps a 1px blank placeholder, so phones never download the photo. -->
           <div class="arch">
-            <img src="/assets/images/photos/jared-desk-signing-800.webp"
-                 srcset="/assets/images/photos/jared-desk-signing-400.webp 400w, /assets/images/photos/jared-desk-signing-800.webp 800w, /assets/images/photos/jared-desk-signing-1200.webp 1200w"
-                 sizes="22rem" width="800" height="1067" loading="lazy"
-                 alt="Jared Cohen writing in a leather folder at a desk"
-                 style="--arch-pos: 62% 50%">
+            <picture>
+              <source media="(min-width: 56em)"
+                      srcset="/assets/images/photos/jared-desk-signing-400.webp 400w, /assets/images/photos/jared-desk-signing-800.webp 800w, /assets/images/photos/jared-desk-signing-1200.webp 1200w"
+                      sizes="22rem" width="800" height="1067">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                   width="800" height="1067" fetchpriority="high"
+                   alt="Jared Cohen writing in a leather folder at a desk"
+                   style="--arch-pos: 62% 50%">
+            </picture>
           </div>
         </div>
       </div>
@@ -130,8 +137,9 @@
               </div>
             </fieldset>
             <div class="field">
-              <label class="field__label" for="newsletter-phone">Mobile phone</label>
-              <input class="field__input" id="newsletter-phone" name="cell_phone_1" type="tel" autocomplete="tel" required>
+              <label class="field__label" for="newsletter-phone">Mobile phone <span class="field__optional">(optional)</span></label>
+              <input class="field__input" id="newsletter-phone" name="cell_phone_1" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="newsletter-phone-hint">
+              <p class="field__hint" id="newsletter-phone-hint">Only needed if you’d like an occasional text too (the box below).</p>
             </div>
             <!-- Texts are a free choice: never pre-checked, never required. The label is the newsletter
                  text-message consent in docs/consent-text.md, word for word (npm run check:verbatim). -->
@@ -146,11 +154,43 @@
             <input type="hidden" name="form_started" value="">
             <div>
               <button class="btn btn--primary" type="submit">Sign me up</button>
-              <p class="text-muted newsletter-signup__note newsletter-signup__unsubscribe">One email a month. You can unsubscribe any time.</p>
+              <p class="text-muted newsletter-signup__note newsletter-signup__unsubscribe">One email a month. You can unsubscribe any time. See the <a href="/privacy.html">Privacy Policy</a>.</p>
             </div>
             <div class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
+      </div>
+    </section>
+
+    <!-- What each edition holds: only what the edition descriptions above promise (2026-12-23) -->
+    <section class="section section--tint" aria-labelledby="newsletter-inside-title">
+      <div class="container container--narrow">
+        <div class="section__header">
+          <h2 id="newsletter-inside-title">What you’ll get</h2>
+          <p>One short email a month from me, in the edition that fits your plans. Pick one or both, and unsubscribe any time.</p>
+        </div>
+        <div class="grid grid--2 newsletter-editions" data-reveal-stagger>
+          <article class="card newsletter-edition">
+            <h3 class="card__title">Newton &amp; nearby</h3>
+            <p>For anyone buying or selling in Newton or the towns around it, from Waltham and Watertown to Needham, Wellesley and Natick.</p>
+            <ul class="check-list">
+              <li>Local market numbers, so you can see how things are moving</li>
+              <li>Local events worth putting on the calendar</li>
+              <li>Upcoming open houses</li>
+            </ul>
+          </article>
+          <article class="card newsletter-edition">
+            <h3 class="card__title">Everywhere else</h3>
+            <p>For renting, buying or selling anywhere, whether you’re across the country or just outside my area.</p>
+            <ul class="check-list">
+              <li>Renting and first-home tips</li>
+              <li>What mortgage rates are doing, in plain English</li>
+              <li>Help finding a great agent wherever you live</li>
+            </ul>
+          </article>
+        </div>
+        <p class="newsletter-editions__note">Texts are separate and optional: check “Text me too” on the form if you’d like them.</p>
+        <p class="newsletter-editions__back"><a class="link-arrow" href="#newsletter-form-title">Back to the sign-up form</a></p>
       </div>
     </section>
   </main>

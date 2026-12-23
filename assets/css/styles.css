@@ -334,7 +334,6 @@ address { font-style: normal; }
 }
 
 .section--pattern .split > :first-child,
-.section--pattern .towns > :not(.town-tiles),
 .section--pattern .section__header {
   width: fit-content;
   max-width: 100%;
@@ -1164,101 +1163,6 @@ a.chip:focus-visible { outline-offset: 3px; }
 .section--dark a.chip--primary,
 .section--dark a.chip:hover { color: var(--white); }
 
-/* ---- Town tiles (homepage "Homes for sale by town") -------------------- */
-/* Each tile opens that town's live listings. Newton is the featured tile.
-   Ten towns (Wellesley added 2026-12-08), so every row stays full:
-   5 rows of 2 on phones, Newton across the top then 3 x 3 on tablets,
-   Newton + 3 then 6 on desktop. */
-.towns { margin-top: var(--space-8); }
-.towns__title { margin-bottom: var(--space-2); font-size: var(--text-xl); }
-.towns > p { margin-bottom: var(--space-5); }
-
-.town-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));   /* never wider than the screen */
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 40em) {
-  .town-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .town-tiles > :first-child { grid-column: span 3; }
-}
-
-@media (min-width: 64em) {
-  .town-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .town-tiles > :first-child { grid-column: span 3; }
-}
-
-.town-tile {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 8rem;
-  padding: var(--space-4);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  color: var(--navy);
-  text-decoration: none;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out),
-              color 300ms var(--ease-out), transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
-}
-
-/* A small arch outline at the top right (the site's architecture motif).
-   It's in the normal flow, in its own row, so text can never run into it. */
-.town-tile::before {
-  content: "";
-  flex: none;
-  align-self: flex-end;
-  width: 2rem;
-  height: 2.5rem;
-  margin-bottom: var(--space-3);
-  border: 2px solid var(--royal-20);
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
-  transition: border-color 300ms var(--ease-out), transform 300ms var(--ease-out);
-}
-
-.town-tile__name {
-  margin-top: auto;   /* name + "Homes for sale" sit at the bottom */
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.town-tile__cta {
-  margin-top: var(--space-1);
-  color: var(--royal);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  transition: color 300ms var(--ease-out);
-}
-
-.town-tile:hover {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.town-tile:hover .town-tile__cta { color: var(--royal-50); }
-.town-tile:hover::before { border-color: var(--royal-50); transform: translateY(-3px); }
-.town-tile:focus-visible { outline-offset: 3px; }
-
-.town-tile--primary { background: var(--royal); border-color: var(--royal); color: var(--white); }
-.town-tile--primary .town-tile__cta { color: var(--royal-10); }
-.town-tile--primary::before { border-color: var(--royal-50); }
-.town-tile--primary .town-tile__name { font-size: var(--text-xl); }
-
 /* ---- Avatar + profile row (social profile photo) ---------------------- */
 .avatar {
   flex-shrink: 0;
@@ -1855,10 +1759,16 @@ a.chip:focus-visible { outline-offset: 3px; }
 
   .footer-cta__person img { width: 100%; }
 
-  /* A page that ends with a .bleed photo (About) already shows Jared there */
+  /* A page that ends with a .bleed photo (About) already shows Jared there,
+     so drop the cut-out and its reserved space, back to the normal gutter */
   body:has(main > .bleed:last-child) .footer-cta__person { display: none; }
-  body:has(main > .bleed:last-child) .footer-cta__inner { padding-right: 0; }
+  body:has(main > .bleed:last-child) .footer-cta__inner { padding-right: var(--gutter); }
 }
+
+/* Pages that already end with their own call to action (Contact, 404, …)
+   turn the band off with <main id="main" data-footer-cta="off">. The
+   cut-out lives inside the band, so it goes with it. */
+body:has(main[data-footer-cta="off"]) .footer-cta { display: none; }
 
 .site-footer {
   padding-block: var(--space-8) var(--space-5);
@@ -1916,6 +1826,39 @@ a.chip:focus-visible { outline-offset: 3px; }
 }
 
 .site-footer__contact .site-footer__list a { font-size: var(--text-base); }
+
+/* Phone number and "Text me" side by side */
+.site-footer__phone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.site-footer__phone > span { color: var(--royal-50); }
+
+.site-footer__reply { margin-top: calc(-1 * var(--space-2)); }
+
+/* Explore: two columns on phones and wide screens (filled top to bottom),
+   one column in the narrower 3-column tablet layout */
+.site-footer__list--2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  column-gap: var(--space-4);
+}
+
+.site-footer__list--2col li + li { margin-top: 0; }
+
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .site-footer__list--2col { display: block; }
+  .site-footer__list--2col li + li { margin-top: var(--space-1); }
+}
+
+@media (min-width: 64em) {
+  .site-footer__grid { grid-template-columns: 1.2fr 1.6fr 1fr; }
+}
 
 .site-footer__brokerage {
   display: flex;
@@ -1987,6 +1930,90 @@ a.chip:focus-visible { outline-offset: 3px; }
   list-style: none;
 }
 
+/* ---- Quick contact bar (phones/tablets; markup at the end of footer.html)
+   Fixed to the bottom of the screen below the 60em menu breakpoint: Call,
+   Text and Let's talk. It never moves. The page gets matching bottom
+   padding so the footer's last lines are never hidden behind it. */
+.contact-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 90;                      /* under the sticky header (100) */
+  padding: var(--space-2) var(--gutter);
+  padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  background: var(--white);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -8px 24px -12px rgb(12 15 36 / 0.25);
+}
+
+.contact-bar__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-bar__btn {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.contact-bar__btn:hover { transform: none; }
+
+.contact-bar__btn svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Very narrow phones: labels only */
+@media (max-width: 22.5em) {
+  .contact-bar__btn svg { display: none; }
+}
+
+/* Room for the bar under the footer: bar height (48px button + padding)
+   plus the phone's home-indicator area */
+body:has(.contact-bar) {
+  padding-bottom: calc(48px + 2 * var(--space-2) + 1px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Keyboard focus and in-page jumps never land under the bar (WCAG 2.4.11) */
+html:has(.contact-bar) {
+  scroll-padding-bottom: calc(48px + 2 * var(--space-2) + 1px + env(safe-area-inset-bottom, 0px) + var(--space-4));
+}
+
+/* On the Contact page "Let's talk" would point to the page you're on:
+   drop it and let Call and Text share the bar */
+body:has(main .contact-layout) .contact-bar__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body:has(main .contact-layout) .contact-bar__list > li:has(a[href^="/contact.html"]) { display: none; }
+
+/* Out of the way while typing: the on-screen keyboard would push it up
+   over the form */
+body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, iframe):focus) .contact-bar {
+  display: none;
+}
+
+@media (min-width: 60em) {
+  .contact-bar { display: none; }
+  body:has(.contact-bar) { padding-bottom: 0; }
+  html:has(.contact-bar) { scroll-padding-bottom: 0; }
+}
+
+@media print {
+  .contact-bar { display: none; }
+  body:has(.contact-bar) { padding-bottom: 0; }
+}
+
 
 /* =========================================================================
    6. PER-PAGE
@@ -1994,125 +2021,125 @@ a.chip:focus-visible { outline-offset: 3px; }
    ========================================================================= */
 
 /* ---- index.html ------------------------------------------------------- */
-/* Home value: the BoldTrail widget is a fixed 160px tall with ~60px of
-   content; keep the follow-up line close rather than adding more space. */
-.home-value__card { margin-block: var(--space-5) var(--space-4); padding: var(--space-4) var(--space-4) 0; }
-.home-value__fallback { margin-bottom: 0; }
-
-/* Property search under the hero: the card sits just below the navy band.
-   The hero already has bottom padding, so trim the section's top padding. */
-.home-search { padding-top: var(--space-6); }
-
-/* Search section: fade from white into the pale royal tint at the bottom, so it
-   reads as its own block before the white "Where I work" section below. The
-   text halos stay white, which is fine because the fade only starts lower down. */
-.home-search {
-  background: linear-gradient(to bottom, var(--white) 55%, var(--royal-10) 100%);
-}
-
-/* Local guides: intro above, then a strip of guide cards that drifts slowly and
-   loops. Phones show one card (the next peeks in), 40em+ two, 56em+ three. The
-   arrows sit on the same row, left and right of the track, when the strip
-   overflows; the Pause button sits centered below. guides-strip.js does the
-   motion (requestAnimationFrame) and the pause rules. Adding a guide adds a
-   card only. */
-.guides-feature { display: grid; gap: var(--space-6); }
-.guides-feature .section__header { margin-bottom: 0; }
-.guides__more { margin-top: var(--space-4); margin-bottom: 0; }
-
-.guides-strip { position: relative; min-width: 0; }
-
-.guides-strip__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  column-gap: var(--space-3);
-}
-.guides-strip.is-scrolling .guides-strip__row {
-  grid-template-columns: 48px minmax(0, 1fr) 48px;
-}
-
-.guides-strip__track {
-  position: relative;               /* offsetLeft of each card = its position in the set */
-  min-width: 0;
+/* Hero: the call / text line under the buttons (Home and About heroes).
+   The links get a 44px-tall tap area without making the line look much
+   taller. The reply note wraps as a whole; on phones it gets its own line
+   and the dot separator is dropped, so it never hangs at a line end. */
+.hero__contact {
   display: flex;
-  gap: var(--space-5);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-behavior: auto;            /* the script moves it frame by frame */
-  scrollbar-width: none;            /* the arrows, swipe and the drift do the work */
-  padding-block: var(--space-4);    /* equal room above and below, for the hover lift and shadow */
-}
-.guides-strip__track::-webkit-scrollbar { display: none; }
-
-.guides-strip__track > * {
-  flex: 0 0 82%;
-  min-width: 0;
-  height: auto;                     /* let the flex row stretch every card to the tallest */
-}
-
-@media (min-width: 40em) {
-  .guides-strip__track > * { flex-basis: calc((100% - var(--space-5)) / 2); }
-}
-
-@media (min-width: 56em) {
-  .guides-strip__track > * { flex-basis: calc((100% - 2 * var(--space-5)) / 3); }
-}
-
-.guides-strip__controls {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  margin-top: var(--space-2);
+  column-gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--royal-10);
+  font-size: var(--text-sm);
 }
-
-/* Round arrow and pause buttons (44px+ tap targets) */
-.carousel-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 2px solid var(--royal);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--royal);
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
+.hero__contact-note::before { content: "·" / ""; margin-right: var(--space-2); }
+@media (max-width: 35.99em) {
+  .hero__contact-note { flex-basis: 100%; }
+  .hero__contact-note::before { content: none; }
 }
-
-.carousel-btn svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.carousel-btn:hover { background: var(--royal); color: var(--white); }
-.carousel-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-
-/* The Pause button: a pill with a visible Pause / Play label (still 48px tall) */
-.carousel-btn--text {
+.hero__contact a {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  width: auto;
-  min-width: 48px;
-  padding: 0 var(--space-5) 0 var(--space-4);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
+  min-height: 44px;
+  color: var(--white);
   font-weight: 600;
-  line-height: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
-.carousel-btn--text svg { flex: none; }
+.hero__contact a:hover { color: var(--royal-20); }
 
-/* The pause button shows a play triangle while rotation is paused */
-.carousel-btn .icon-play { display: none; }
-.carousel-btn.is-paused .icon-play { display: block; }
-.carousel-btn.is-paused .icon-pause { display: none; }
+/* Path cards (Buying / Selling / Guides): shorter on phones so the page
+   doesn't run long; the text still sits on the dark part of the fade. */
+.home-paths .photo-card { min-height: 20rem; }
+@media (min-width: 52em) {
+  .home-paths .photo-card { min-height: 26rem; }
+}
+
+/* Home value: the tool is the focus. On desktop the staircase arch is the
+   narrower left column; on phones it's left out so the widget comes sooner.
+   The BoldTrail widget is a fixed 160px tall with ~60px of content, so the
+   card keeps its bottom padding at 0 (never edit the snippet). */
+.home-value__card { margin-block: var(--space-5); padding: var(--space-4) var(--space-4) 0; }
+.home-value__cma {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-left: 3px solid var(--royal);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.home-value__cma p { margin: 0; }
+.home-value__photo { display: none; }
+@media (min-width: 56em) {
+  .home-value__split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .home-value__photo { display: block; width: 100%; max-width: 20rem; justify-self: center; }
+}
+
+/* About / trust band: the reply promise stands out; the cut-out shows on
+   desktop only (the hero already shows Jared on phones). */
+.about-band__reply { color: var(--white); font-weight: 600; }
+.about-band .cutout-arch { display: none; }
+@media (min-width: 56em) {
+  .about-band .cutout-arch { display: block; }
+}
+
+/* Newton and the towns: the 13 villages as a dotted inline list, then a
+   white card of town chips with an always-there "Search all homes" button.
+   The quick search (shown only while MLS PIN data is fresh) sits below. */
+.home-area__label { margin: var(--space-5) 0 var(--space-3); font-size: var(--text-lg); }
+.village-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--space-1);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.village-list li:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-inline: 0.6em;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--royal-50);
+}
+
+.towns {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+.towns__title { margin-bottom: var(--space-4); font-size: var(--text-xl); }
+@media (min-width: 40em) {
+  .towns { padding: var(--space-6); }
+}
+.home-area__search { margin-top: var(--space-7); }
+
+/* Guides: the 3 newest as a fixed grid. Phones skip the card photos (the
+   page stays short); tablets (2 columns) show 2, so no card sits alone on a
+   row; "See all guides" and the newsletter line follow. */
+@media (max-width: 39.99em) {
+  .guides-home .card__media { display: none; }
+}
+@media (min-width: 40em) and (max-width: 63.99em) {
+  .guides-home > :nth-child(3) { display: none; }
+}
+.guides-home__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-7);
+}
+.guides-home__more p { margin: 0; }
 
 .instagram__profile { margin-top: var(--space-5); }
 .ig-grid:not([hidden]) + .instagram__profile { margin-top: var(--space-6); }
@@ -2141,6 +2168,57 @@ a.chip:focus-visible { outline-offset: 3px; }
 
 /* ---- about.html ------------------------------------------------------- */
 .about-towns { margin-top: var(--space-5); }
+
+/* Hero call / text line: uses .hero__contact (see index.html) */
+
+/* "What working with me looks like": two numbered step lists (buying / selling) */
+.about-steps__list {
+  flex: 1;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: about-step;
+  color: var(--color-text-muted);
+}
+
+.about-steps__list li {
+  position: relative;
+  padding-left: 2.75rem;
+  counter-increment: about-step;
+}
+
+.about-steps__list li::before {
+  content: counter(about-step);
+  position: absolute;
+  left: 0;
+  top: -0.1em;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--royal);
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.about-steps__list strong { color: var(--color-text); }
+
+/* "The team behind me": brokerage logo + office address card */
+.about-team__card {
+  align-items: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  text-align: center;
+}
+
+.about-team__card img { width: 13rem; margin-bottom: var(--space-4); }
+.about-team__card address { font-style: normal; color: var(--color-text-muted); }
 
 /* "Who I help": photo bleeds off the right edge on desktop, behind a navy
    fade; on phones it sits above the text */
@@ -2301,6 +2379,8 @@ a.chip:focus-visible { outline-offset: 3px; }
   margin-bottom: var(--space-4);
 }
 
+.listings-villages { margin-top: var(--space-3); margin-bottom: 0; }
+
 /* ---- home.html (one listing; filled by listings.js) ------------------- */
 .listing-page { padding-top: var(--space-6); }
 
@@ -2402,6 +2482,24 @@ a.chip:focus-visible { outline-offset: 3px; }
 .listing-page__missing { max-width: var(--container-narrow); }
 
 /* ---- resources.html --------------------------------------------------- */
+/* Intro + "Start here" line above the guide grid; newsletter line under it */
+.resources-intro { max-width: var(--container-narrow); margin-bottom: var(--space-7); }
+.resources-intro p:last-child { margin-bottom: 0; }
+
+.resources-start {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-left: 3px solid var(--royal);
+  border-radius: var(--radius);
+}
+
+.resources-start strong { color: var(--navy); }
+
+.resources-newsletter {
+  margin: var(--space-7) 0 0;
+  text-align: center;
+}
+
 /* While there's only one guide, show it as a wide card: photo left, text right */
 @media (min-width: 48em) {
   .guides-grid > .card:only-child {
@@ -2437,6 +2535,10 @@ a.chip:focus-visible { outline-offset: 3px; }
 
 .guide-intro { padding-top: var(--space-6); }
 .guide-layout { align-items: start; }
+.guide-byline { margin: calc(-1 * var(--space-2)) 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+/* Phones only: the form sits below the intro, so offer a jump to it */
+.guide-jump { margin: var(--space-5) 0 0; }
+@media (min-width: 56em) { .guide-jump { display: none; } }
 .guide-layout__subhead { font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-3); }
 .guide-contents { padding-left: 1.25rem; }
 .guide-contents li + li { margin-top: var(--space-2); }
@@ -2447,7 +2549,57 @@ a.chip:focus-visible { outline-offset: 3px; }
 .guide-gate__note { margin: 0; font-size: var(--text-sm); }
 .guide-unlock { display: grid; gap: var(--space-4); justify-items: start; animation: rise 600ms var(--ease-out) both; }
 
+/* The guide's substance as HTML (between the intro/gate and the closing CTA):
+   a readable column with h3 stages, lists, a pull quote and a Q&A list */
+.guide-summary { padding-top: 0; }
+.guide-summary .container > h2:first-child { padding-top: var(--space-7); border-top: 1px solid var(--color-border); }
+.guide-summary h3 { margin: var(--space-7) 0 var(--space-3); }
+.guide-summary ul, .guide-summary ol { padding-left: 1.25rem; }
+.guide-summary li + li { margin-top: var(--space-2); }
+.guide-summary li::marker { color: var(--royal); }
+.guide-summary ol > li::marker { font-weight: 600; }
+.guide-summary blockquote {
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--royal);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: var(--color-surface);
+  font-size: var(--text-md);
+}
+.guide-summary blockquote > :last-child { margin-bottom: 0; }
+.guide-faq { border-top: 1px solid var(--color-border); }
+.guide-faq details { border-bottom: 1px solid var(--color-border); }
+.guide-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: var(--space-3) 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.guide-faq summary::-webkit-details-marker { display: none; }
+.guide-faq summary::after { content: "+"; flex: none; color: var(--royal); font-size: var(--text-lg); line-height: 1; }
+.guide-faq details[open] summary::after { content: "\2212"; }
+.guide-faq summary:hover { color: var(--royal); }
+.guide-faq details > p { margin: 0 0 var(--space-4); }
+.guide-summary__cta {
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+  border-top: 3px solid var(--royal);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.guide-summary__cta p { margin-bottom: var(--space-2); }
+
 .guide-next__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: 0; }
+.guide-next__text { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.guide-next__reply { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.guide-related { margin-top: var(--space-7); }
+.guide-related__title { margin-bottom: var(--space-2); }
+.guide-related__list { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: 0; padding: 0; list-style: none; }
+.guide-related__list .link-arrow { display: inline-block; padding-block: 0.6rem; }   /* a wrapped title keeps its arrow on the last line */
 
 /* ---- contact.html ----------------------------------------------------- */
 .contact-layout { align-items: start; }
@@ -2467,16 +2619,187 @@ a.chip:focus-visible { outline-offset: 3px; }
 .contact-details__social { margin-left: calc(-1 * var(--space-2)); color: var(--royal); }
 /* the shared .social hover is meant for dark backgrounds */
 .contact-details__social a:hover { background: var(--royal-10); color: var(--navy); }
+/* Call / Text in the hero (above the form on phones) and in the aside */
+.contact-hero__actions { margin-top: var(--space-5); }
+.contact-details__phone { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+/* Submit button with the reply promise beside it (under it on narrow cards) */
+.contact-layout__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.contact-layout__promise { margin: 0; font-size: var(--text-sm); }
 
 /* ---- newsletter.html -------------------------------------------------- */
 .newsletter-signup { height: auto; border-top: 3px solid var(--royal); box-shadow: var(--shadow-lg); }
 .newsletter-signup__heading { font-size: var(--text-xl); margin-bottom: var(--space-2); }
 .newsletter-signup__note { margin: 0; font-size: var(--text-sm); }
 .newsletter-signup__unsubscribe { margin-top: var(--space-3); }
+/* "What you'll get": one card per edition */
+.newsletter-edition .check-list { margin-bottom: 0; }
+.newsletter-editions__note { margin: var(--space-6) 0 0; }
+.newsletter-editions__back { margin: var(--space-2) 0 0; }
+
+/* ---- buy.html --------------------------------------------------------- */
+/* Numbered steps as an <ol> of .card--accent cards (also used by sell.html) */
+.steps-list { margin: 0; padding: 0; list-style: none; }
+.steps-list > li { height: auto; }
+.steps-list .card__num { margin-bottom: var(--space-3); }
+.steps-list .card__body { margin-bottom: 0; }
+.steps-list__note { margin: var(--space-5) 0 0; font-size: var(--text-sm); }
+.buy-start { margin-top: var(--space-4); }
+
+/* "Working with me": contact card beside the list */
+/* "Working with me": a photo above the contact card, so the page isn't one
+   photo across its whole length */
+.buy-with-me__side { display: grid; gap: var(--space-5); align-content: start; }
+.buy-with-me__photo { max-width: 34rem; }
+.buy-contact { height: auto; border-top: 3px solid var(--royal); box-shadow: var(--shadow-lg); }
+.buy-contact__title { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.buy-contact__promise { font-weight: 600; color: var(--navy); }
+.buy-contact__call { margin: var(--space-3) 0 0; }
+.buy-contact__call a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* FAQ: question/answer pairs with a rule between them (also usable on other pages) */
+.faq-list__item { padding-block: var(--space-5); border-top: 1px solid var(--color-border); }
+.faq-list__item:last-child { border-bottom: 1px solid var(--color-border); }
+.faq-list__item h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.faq-list__item p { margin-bottom: 0; color: var(--color-text-muted); }
+.faq-list__item p + p { margin-top: var(--space-2); }
+/* .faq-list--toggle (buy.html): each answer folds under its question */
+.faq-list--toggle .faq-list__item { padding-block: 0; }
+.faq-list--toggle summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+.faq-list--toggle summary::-webkit-details-marker { display: none; }
+.faq-list--toggle summary::after { content: "+"; flex: none; color: var(--royal); font-size: var(--text-lg); line-height: 1; }
+.faq-list--toggle .faq-list__item[open] summary::after { content: "\2212"; }
+.faq-list--toggle summary h3 { margin: 0; }
+.faq-list--toggle summary:hover h3 { color: var(--royal); }
+.faq-list--toggle .faq-list__item > :last-child { margin-bottom: var(--space-5); }
+
+/* Small source list under a fact-heavy section */
+.sources { margin-top: var(--space-7); font-size: var(--text-sm); color: var(--color-text-muted); }
+.sources__title { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-2); }
+.sources ul { margin: 0; padding-left: 1.25rem; }
+.sources li + li { margin-top: var(--space-2); }
+
+/* Closing call to action (buy.html, sell.html): royal, like the footer band it
+   replaces, so it stands apart from the navy footer below. Used with .section--dark
+   for white text, buttons and focus ring. */
+.page-cta { background: var(--royal); }
+.page-cta p { color: var(--royal-10); }
+.page-cta .section__header { margin-bottom: 0; }
+.page-cta .btn-group { justify-content: center; margin-top: var(--space-6); }
+
+/* ---- sell.html -------------------------------------------------------- */
+.sell-value { align-items: start; }
+.sell-value__card { margin-block: var(--space-5) var(--space-4); padding: var(--space-4) var(--space-4) 0; }
+.sell-cma { height: auto; box-shadow: var(--shadow-lg); }
+.sell-cma__title { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.sell-cma__promise { font-weight: 600; color: var(--navy); }
+.sell-cma__alt { margin: var(--space-4) 0 0; font-size: var(--text-sm); }
+.sell-cma__alt a { display: inline-block; padding-block: 0.6rem; }
+.sell-steps__intro { margin-bottom: var(--space-7); }
+/* Source links under each paperwork card: a wrapping row, no text separator */
+.sell-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  margin-top: auto;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+}
+.sell-links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Hero buttons: full width and equal on phones */
+@media (max-width: 39.99em) {
+  .sell-hero__btns { flex-direction: column; }
+  .sell-hero__btns .btn { width: 100%; }
+}
+
+/* ---- newton.html ------------------------------------------------------ */
+/* Four headline numbers under the intro (number shown above its label) */
+.newton-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin: 0 0 var(--space-7);
+}
+@media (min-width: 48em) { .newton-facts { grid-template-columns: repeat(4, 1fr); } }
+/* Navy tiles: a strong band that breaks up the long text page */
+.newton-facts__item {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-5);
+  border-left: 3px solid var(--royal-50);
+  border-radius: var(--radius-lg);
+  background: var(--navy);
+  box-shadow: var(--shadow-md);
+}
+.newton-facts dt { color: var(--royal-20); font-size: var(--text-sm); }
+.newton-facts dd {
+  margin: 0 0 var(--space-1);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* "Jump to a village" chips */
+.village-jump__title {
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* One card per village: where + getting around always visible, the
+   history paragraph folded into "More about <village>" so the page scans.
+   The fold and the link sit at the bottom, so closed cards line up. */
+.village__where { margin-top: calc(-1 * var(--space-2)); color: var(--royal); font-size: var(--text-sm); font-weight: 600; }
+.village__transit {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.village__transit strong { color: var(--navy); }
+.village__more { margin-top: auto; border-top: 1px solid var(--color-border); }
+.village__more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding-block: var(--space-2);
+  color: var(--royal);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.village__more summary::-webkit-details-marker { display: none; }
+.village__more summary::after { content: "+"; flex: none; font-size: var(--text-lg); line-height: 1; }
+.village__more[open] summary::after { content: "\2212"; }
+.village__more summary:hover { color: var(--navy); }
+.village__more > p { margin: 0 0 var(--space-4); }
+.village .card__footer { margin-top: 0; }
+.village .card__footer a,
+.practical-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.village:target { border-color: var(--royal); box-shadow: 0 0 0 2px var(--royal), var(--shadow-md); }
+
+.practical-links { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 
 /* ---- 404.html --------------------------------------------------------- */
 .not-found .cutout-arch { width: min(100%, 16rem); }
 @media (min-width: 56em) { .not-found .cutout-arch { width: min(100%, 20rem); } }
+.not-found .btn-group { margin-top: var(--space-5); }
+.not-found__more { margin: var(--space-5) 0 0; }
 
 /* ---- styleguide.html -------------------------------------------------- */
 .sg-swatches {

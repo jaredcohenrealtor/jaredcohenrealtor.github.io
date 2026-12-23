@@ -4,18 +4,21 @@
      (The style guide and guide template are local-only, in internal/.)
      The domain is rewritten by `npm run set-domain`. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.jaredcohenrealtor.com/</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/about.html</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/listings.html</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/resources.html</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/guides/newton-condo-checklist.html</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/guides/first-showing-field-guide.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/guides/newton-property-tax-worksheet.html</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/guides/first-time-buyer-guide.html</loc><lastmod>2026-10-23</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/guides/before-you-tour-guide.html</loc><lastmod>2026-10-23</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/guides/newton-transportation-guide.html</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/contact.html</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://www.jaredcohenrealtor.com/newsletter.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/about.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/listings.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/buy.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/sell.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/newton.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/resources.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/guides/newton-condo-checklist.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/guides/first-showing-field-guide.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/guides/newton-property-tax-worksheet.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/guides/first-time-buyer-guide.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/guides/before-you-tour-guide.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/guides/newton-transportation-guide.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/contact.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.jaredcohenrealtor.com/newsletter.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.jaredcohenrealtor.com/fair-housing.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://www.jaredcohenrealtor.com/privacy.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://www.jaredcohenrealtor.com/accessibility.html</loc><lastmod>2026-10-03</lastmod></url>

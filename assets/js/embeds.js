@@ -6,8 +6,8 @@
  * [data-embed="property-search"] slot:
  *   - 1000px and wider -> #embed-search-wide   (960px-wide widget)
  *   - narrower         -> #embed-search-narrow (280px-wide widget)
- * index.html holds its own copy the same way, in the [data-embed="home-search"]
- * slot, using #home-search-wide and #home-search-narrow.
+ * (The homepage no longer carries a widget copy since 2026-12-23; pages
+ * without a slot are skipped.)
  * If the screen crosses 1000px (e.g. rotating a tablet), it swaps widgets.
  * The widgets are now only the fallback for the site's own search: when
  * fresh MLS PIN data exists, the widget's card is hidden and stays empty.
@@ -18,8 +18,7 @@
 
   // Slot name -> prefix of its two <template> ids (<prefix>-wide, <prefix>-narrow)
   var SLOTS = {
-    "property-search": "embed-search",
-    "home-search": "home-search"
+    "property-search": "embed-search"
   };
 
   function mount(slot, prefix) {

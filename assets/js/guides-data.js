@@ -30,7 +30,7 @@ window.GUIDES = [
     slug: "first-showing-field-guide",
     title: "First Showing Field Guide",
     date: "2026-11",
-    description: "A room-by-room route for any showing or open house, what's usually cosmetic versus worth asking an inspector about, a car debrief, and questions to ask before you leave.",
+    description: "A room-by-room route for any showing or open house, what’s usually cosmetic versus worth asking an inspector about, a car debrief, and questions to ask before you leave.",
     pdf: "first-showing-field-guide.pdf",
     image: "photos/jared-staircase-card"
   },
@@ -38,7 +38,7 @@ window.GUIDES = [
     slug: "newton-property-tax-worksheet",
     title: "Newton Property Tax Worksheet",
     date: "2026-10",
-    description: "How Newton property tax is figured, when the quarterly bills and the abatement deadline arrive, and fill-in pages for a home's tax math and a first-year budget.",
+    description: "How Newton property tax is figured, when the quarterly bills and the abatement deadline arrive, and fill-in pages for a home’s tax math and a first-year budget.",
     pdf: "newton-property-tax-worksheet.pdf",
     image: "photos/jared-desk-signing"
   },

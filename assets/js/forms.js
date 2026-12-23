@@ -4,8 +4,12 @@
  * <form data-lead-form="contact|guide|newsletter">.
  *
  * - Validates fields in the browser and shows errors next to each field.
+ *   The phone is required only where its input has `required` (the contact
+ *   form); on guide gates and the newsletter it's optional (owner,
+ *   2026-12-23), checked only when filled in, and left out of the payload
+ *   when blank.
  * - Spam: drops submissions that fill the hidden "website" field or arrive
- *   under 3 seconds after the page loaded (shown a normal "thanks").
+ *   under 1.5 seconds after the first interaction (shown a normal "thanks").
  * - Sends JSON to the Worker; success only when the reply has success === true.
  * - Guide forms: on success, hide the form, reveal [data-guide-unlock], and
  *   remember the unlock in this browser (localStorage).
@@ -51,7 +55,17 @@
     "index": "Home", "about": "About", "listings": "Search Homes",
     "resources": "Guides", "contact": "Contact", "404": "Page not found",
     "fair-housing": "Fair Housing", "privacy": "Privacy Policy", "accessibility": "Accessibility",
-    "newsletter": "Newsletter", "home": "Listing details"
+    "newsletter": "Newsletter", "home": "Listing details",
+    "buy": "How Buying Works", "sell": "Selling Your Home", "newton": "Newton Villages",
+    "index-cma": "Home (market analysis offer)", "sell-cma": "Selling Your Home (market analysis offer)",
+    "listings-alerts": "Search Homes (listing alerts offer)"
+  };
+
+  // Links that carry a specific request start the message for the visitor (they can edit it)
+  var FROM_MESSAGES = {
+    "index-cma": "I'd like a free comparative market analysis for my home. My address is: ",
+    "sell-cma": "I'd like a free comparative market analysis for my home. My address is: ",
+    "listings-alerts": "I'd like email alerts for new listings. I'm looking for: "
   };
 
   // "Ask about this home" links (featured homes, home search) add
@@ -97,6 +111,7 @@
     last_name: "Please enter your last name.",
     email: "Please enter a valid email address, like name@example.com.",
     cell_phone_1: "Please enter a 10-digit phone number.",
+    texts_need_phone: "Add a mobile number to get texts, or uncheck the text box.",
     consent: "Please check this box to continue.",
     edition: "Please choose at least one edition."
   };
@@ -178,6 +193,8 @@
       problem = picked ? "" : (MESSAGES[name] || "Please choose one.");
     }
     else if (input.required && !value) problem = MESSAGES[name] || "This field is required.";
+    // Optional phone (newsletter): "Text me too" needs a number to text
+    else if (name === "cell_phone_1" && !value && wantsTexts(form)) problem = MESSAGES.texts_need_phone;
     else if (name === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) problem = MESSAGES.email;
     else if (name === "cell_phone_1" && value && normalizePhone(value).length !== 10) problem = MESSAGES.cell_phone_1;
     fieldError(form, input, problem);
@@ -191,7 +208,9 @@
     for (var i = 0; i < inputs.length; i++) {   // in page order, so the first problem gets focus
       var input = inputs[i];
       var grouped = (input.type === "radio" && input.required) || choiceGroup(input);
-      if (!input.required && !grouped) continue;
+      // The phone is checked even when optional: a filled-in number must be
+      // 10 digits, and the texts box needs one
+      if (!input.required && !grouped && input.name !== "cell_phone_1") continue;
       if (grouped) {   // check each radio or choice group once
         if (groups[input.name]) continue;
         groups[input.name] = true;
@@ -233,15 +252,19 @@
     var payload = {
       first_name: get("first_name"),
       last_name: get("last_name"),
-      email: get("email"),
-      cell_phone_1: normalizePhone(get("cell_phone_1"))
+      email: get("email")
     };
+    // Optional on guide gates and the newsletter: left out when blank (the
+    // Worker accepts email-only leads). Always filled on the contact form.
+    var phone = normalizePhone(get("cell_phone_1"));
+    if (phone) payload.cell_phone_1 = phone;
 
     if (kind === "newsletter") {
       // Signing up is the email opt-in. Texts are opt-in only through the
       // optional "Text me too" box (its label is the newsletter text-message
       // consent in docs/consent-text.md). text_on is sent as false otherwise,
-      // so BoldTrail never assumes it. The phone is required on this form.
+      // so BoldTrail never assumes it. The phone is optional on this form, but
+      // validate() asks for one when the texts box is checked.
       var edition = editionInfo(chosenEditions(form));   // validate() made sure there's at least one
       var texts = wantsTexts(form);
       payload.email_optin = true;
@@ -301,7 +324,7 @@
     box.setAttribute("tabindex", "-1");
     var edition = kind === "newsletter" ? editionInfo(chosenEditions(form)) : null;
     box.innerHTML = edition ? edition.thanks
-      : "<p><strong>Thanks, your message is on its way.</strong> I'll be in touch soon.</p>";
+      : "<p><strong>Thanks, your message is on its way.</strong> I’ll reply personally the same business day, usually much sooner.</p>";
     form.replaceWith(box);
     box.focus();
   }
@@ -396,6 +419,11 @@
       }
       // A radio or choice group with an error clears once an option is chosen
       if ((t.type === "radio" || choiceGroup(t)) && hasError(t)) checkField(f, t);
+      // Unchecking "Text me too" clears the "add a mobile number" error
+      if (t.name === "text_optin") {
+        var phoneInput = f.querySelector('input[name="cell_phone_1"]');
+        if (phoneInput && phoneInput.getAttribute("aria-invalid") === "true") checkField(f, phoneInput);
+      }
     });
     form.addEventListener("submit", onSubmit);
 
@@ -404,6 +432,8 @@
     if (msg && !msg.value && listingAsked()) {
       msg.value = "I'd like to know more about the home with MLS number " + listingAsked() + ".";
     }
+    var fromParam = new URLSearchParams(window.location.search).get("from");
+    if (msg && !msg.value && FROM_MESSAGES[fromParam]) msg.value = FROM_MESSAGES[fromParam];
 
     // Already unlocked this guide in this browser? Skip the form.
     if (form.getAttribute("data-lead-form") === "guide" &&

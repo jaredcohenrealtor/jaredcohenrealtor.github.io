@@ -50,8 +50,15 @@ if (has("docs/boldtrail-embeds.md")) {
   const site = (read("listings.html") + read("index.html"))
     .replace(/ title="(Property search|Home value estimate)"/g, "")
     .replace(/ loading="lazy"(?=[^<]*<\/iframe>)/g, "");
-  for (const line of doc.split("\n").map((l) => l.trim()).filter((l) => /<(iframe|script)/.test(l))) {
+  const docLines = doc.split("\n").map((l) => l.trim()).filter((l) => /<(iframe|script)/.test(l));
+  for (const line of docLines) {
     site.includes(line) ? ok(line.slice(0, 70)) : fail("not verbatim: " + line.slice(0, 70));
+  }
+  // Every BoldTrail iframe on any page (e.g. the valuation widget copied to sell.html) must be a doc line.
+  for (const p of pages) {
+    const frames = read(p).split("\n").map((l) => l.trim()).filter((l) => /<iframe[^>]+exprealty\.com\//.test(l))
+      .map((l) => l.replace(/ title="(Property search|Home value estimate)"/g, "").replace(/ loading="lazy"(?=[^<]*<\/iframe>)/g, ""));
+    for (const f of frames) if (!docLines.includes(f)) fail(`${p}: BoldTrail iframe not verbatim: ${f.slice(0, 60)}`);
   }
 } else skip("docs/boldtrail-embeds.md missing");
 

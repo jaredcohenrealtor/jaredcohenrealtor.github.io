@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jared Cohen | Newton, MA REALTOR® | Castles Unlimited</title>
+  <title>Jared Cohen | Newton, MA Real Estate Agent &amp; REALTOR®</title>
   <meta name="description" content="Jared Cohen, REALTOR® on the Castles Unlimited team, brokered by eXp Realty, helping buyers and sellers in Newton, Needham, Brookline and nearby towns.">
   <link rel="canonical" href="https://www.jaredcohenrealtor.com/">
 
@@ -34,22 +34,22 @@
   <script src="/assets/js/analytics.js" defer></script>
   <script src="/assets/js/guides-data.js" defer></script>
   <script src="/assets/js/guides-render.js" defer></script>
-  <script src="/assets/js/guides-strip.js" defer></script>
-  <script src="/assets/js/embeds.js" defer></script>
   <script src="/assets/js/instagram.js" defer></script>
   <script src="/assets/js/listing-cards.js" defer></script>
   <script src="/assets/js/featured.js" defer></script>
   <script src="/assets/js/site-search.js" defer></script>
 
-  <!-- Structured data for search engines (schema.org RealEstateAgent).
+  <!-- Structured data for search engines (schema.org RealEstateAgent + WebSite).
        Address = Castles Unlimited office (owner's choice; broker to confirm).
-       Service area = the 9 towns in CLAUDE.md. Domain is rewritten by `npm run set-domain`. -->
+       Service area = the 10 towns (Wellesley added 2026-12-08). The Person (#person) is
+       defined on about.html. Domain is rewritten by `npm run set-domain`. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "@id": "https://www.jaredcohenrealtor.com/#agent",
-    "name": "Jared Cohen | MA REALTOR®",
+    "name": "Jared Cohen",
+    "alternateName": "Jared Cohen | MA REALTOR®",
     "description": "Jared Cohen is a REALTOR® on the Castles Unlimited team, brokered by eXp Realty, helping buyers and sellers in Newton, MA and nearby towns.",
     "url": "https://www.jaredcohenrealtor.com/",
     "image": "https://www.jaredcohenrealtor.com/assets/images/headshots/headshot-800.webp",
@@ -76,13 +76,25 @@
       { "@type": "City", "name": "Watertown, MA" },
       { "@type": "City", "name": "Wellesley, MA" }
     ],
-    "memberOf": { "@type": "Organization", "name": "Castles Unlimited" },
-    "parentOrganization": { "@type": "Organization", "name": "eXp Realty" },
+    "employee": { "@type": "Person", "@id": "https://www.jaredcohenrealtor.com/#person", "name": "Jared Cohen", "url": "https://www.jaredcohenrealtor.com/about.html" },
+    "memberOf": { "@type": "Organization", "name": "Castles Unlimited", "url": "https://www.castlesunlimited.com/" },
+    "parentOrganization": { "@type": "Organization", "name": "eXp Realty", "url": "https://exprealty.com/" },
     "sameAs": [
       "https://www.instagram.com/jaredcohenrealtor",
       "https://www.facebook.com/jaredcohenrealtor",
       "https://www.tiktok.com/@jaredcohenrealtor"
     ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.jaredcohenrealtor.com/#website",
+    "name": "Jared Cohen | MA REALTOR®",
+    "url": "https://www.jaredcohenrealtor.com/",
+    "inLanguage": "en-US",
+    "publisher": { "@id": "https://www.jaredcohenrealtor.com/#agent" }
   }
   </script>
   <!-- Analytics: verbatim snippets inside a <template>; /assets/js/analytics.js inserts them
@@ -112,22 +124,25 @@
         <li><a href="/contact.html">Contact</a></li>
       </ul>
       <p>Jared Cohen, MA REALTOR® · Castles Unlimited team, brokered by eXp Realty · <a href="tel:+16176583035">617&#8209;658&#8209;3035</a> · <a href="mailto:jared.cohen@exprealty.com">jared.cohen@exprealty.com</a></p>
+      <p>Castles Unlimited, Inc., 837 Beacon Street, Newton, MA 02459 · MA Real Estate Salesperson License #24010203&#8209;RE&#8209;S · Serving Newton, Needham, Brookline, Chestnut Hill, Natick, Waltham, Brighton, Allston, Watertown and Wellesley</p>
       <p>Equal Housing Opportunity · <a href="/fair-housing.html">Fair Housing Statement</a></p>
     </div>
   </noscript>
 
   <main id="main">
     <!-- Hero: navy + arch photo. The h1 is shown in two sizes (owner's wording 2026-10-03):
-         a kicker line "From Newton to the neighborhoods beyond" + "Your real estate done right." -->
+         a kicker line "From Newton to the neighborhoods beyond" + "Your real estate done right."
+         The lead carries who it's for and the team backing (2026-12-23). -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__text">
           <h1 id="hero-title"><span class="hero__kicker">From Newton to the neighborhoods beyond<span class="visually-hidden"> —</span></span> Your real estate <em>done right.</em></h1>
-          <p class="lead">Buying your first home, moving up, or getting ready to sell? I'll help you find your place in Newton and the towns around it.</p>
+          <p class="lead">I help first-time buyers, move-up buyers and sellers in Newton and the towns around it, with the Castles Unlimited team behind every move.</p>
           <div class="btn-group">
             <a class="btn btn--light" href="/listings.html">Search homes</a>
-            <a class="btn btn--ghost-light" href="/contact.html?from=index">Let's talk</a>
+            <a class="btn btn--ghost-light" href="/contact.html?from=index">Let’s talk</a>
           </div>
+          <p class="hero__contact"><span class="hero__contact-links"><a href="tel:+16176583035">Call&nbsp;617&#8209;658&#8209;3035</a> or <a href="sms:+16176583035">text me</a></span> <span class="hero__contact-note">I reply the same business day.</span></p>
         </div>
         <div class="hero__media">
           <div class="arch">
@@ -141,17 +156,156 @@
       </div>
     </section>
 
-    <!-- Property search: a second copy of the listings.html search widget. embeds.js copies
-         ONE of the two templates below into the slot: wide at 1000px+, narrow below. -->
-    <section class="section section--pattern home-search" aria-labelledby="search-title">
+    <!-- Paths: photo cards. The two house photos are stock (Pexels): mood only,
+         never captioned as a listing, a sale, or a town. -->
+    <section class="section section--tint home-paths" aria-labelledby="help-title">
       <div class="container">
         <div class="section__header" data-reveal>
-          <h2 id="search-title">Search homes in Newton and the <em>neighborhoods beyond</em></h2>
-          <p class="text-muted">Browse listings by town, price, and home type. Pick a town below to see what's available right now.</p>
+          <h2 id="help-title">Wherever you’re starting from</h2>
+          <p class="text-muted">Whether you’re buying, selling, or still deciding, here’s a good place to begin.</p>
         </div>
-        <!-- The site's own quick search (site-search.js shows it, instead of the widget below,
-             only while the MLS PIN data is fresh). It opens listings.html with these filters. -->
-        <form class="quick-search" action="/listings.html" method="get" role="search" aria-label="Search homes for sale" data-quick-search hidden>
+        <div class="photo-cards" data-reveal-stagger>
+          <article class="photo-card">
+            <img class="photo-card__img" src="/assets/images/places/stock-colonial-autumn-800.webp"
+                 srcset="/assets/images/places/stock-colonial-autumn-400.webp 400w, /assets/images/places/stock-colonial-autumn-800.webp 800w, /assets/images/places/stock-colonial-autumn-1200.webp 1200w"
+                 sizes="(min-width: 52em) 40rem, (min-width: 32rem) 100vw, 32rem" width="800" height="600" loading="lazy" alt=""
+                 style="--photo-pos: 70% 50%">
+            <h3 class="photo-card__title"><a href="/buy.html">Buying a home</a></h3>
+            <p class="photo-card__text">Tell me how you want to live day to day, and I’ll walk you through each step, from the first showing to the keys.</p>
+            <span class="photo-card__cta link-arrow" aria-hidden="true">How buying works</span>
+          </article>
+          <article class="photo-card">
+            <img class="photo-card__img" src="/assets/images/places/stock-white-colonial-640.webp"
+                 srcset="/assets/images/places/stock-white-colonial-640.webp 640w, /assets/images/places/stock-white-colonial-1280.webp 1280w"
+                 sizes="(min-width: 52em) 45rem, (min-width: 36rem) 100vw, 36rem" width="640" height="426" loading="lazy" alt="">
+            <h3 class="photo-card__title"><a href="/sell.html">Selling your home</a></h3>
+            <p class="photo-card__text">See how pricing, timing, and getting ready for market work, and how we’d plan your sale together.</p>
+            <span class="photo-card__cta link-arrow" aria-hidden="true">How selling works</span>
+          </article>
+          <article class="photo-card">
+            <img class="photo-card__img" src="/assets/images/photos/jared-desk-800.webp"
+                 srcset="/assets/images/photos/jared-desk-400.webp 400w, /assets/images/photos/jared-desk-800.webp 800w, /assets/images/photos/jared-desk-1200.webp 1200w"
+                 sizes="(min-width: 52em) 24rem, 100vw" width="800" height="1067" loading="lazy" alt=""
+                 style="--photo-pos: 60% 40%">
+            <h3 class="photo-card__title"><a href="/resources.html">Free guides</a></h3>
+            <p class="photo-card__text">Practical, plain-English guides for buying, selling, and settling in, in Newton and beyond.</p>
+            <span class="photo-card__cta link-arrow" aria-hidden="true">Browse guides</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home value (Seller Valuation widget): the tool is the focus; the staircase arch is
+         smaller and shows on desktop only. Below it, the personal CMA offer. -->
+    <section class="section home-value" id="home-value" aria-labelledby="home-value-title">
+      <div class="container split split--media-left home-value__split">
+        <div data-reveal>
+          <span class="eyebrow">For sellers</span>
+          <h2 id="home-value-title">What’s my home worth?</h2>
+          <p>Enter your address for a quick estimate. Then I’m glad to follow up with a local opinion that accounts for your street, your village, and what’s selling nearby.</p>
+          <div class="embed-card home-value__card">
+            <div class="embed" data-embed="seller-valuation">
+              <!-- BoldTrail widget: copied VERBATIM from docs/boldtrail-embeds.md. It submits straight
+                   to BoldTrail, not through the Worker. Only additions (owner-approved 2026-10-03):
+                   title (screen readers) and loading="lazy" (it's below the fold). -->
+              <!-- Seller Valuation Widget -->
+              <!-- [html-validate-disable-next no-unknown-elements, no-deprecated-attr, attr-case] -->
+              <iframe style="width:100%; height:160px;" src="https://jaredcohen.exprealty.com/sellembed.php" allowtransparency="true" frameBorder="0" title="Home value estimate" loading="lazy"> </iframe>
+            </div>
+          </div>
+          <div class="home-value__cma">
+            <p><strong>Want a number from a person, not an algorithm?</strong> I’ll put together a free comparative market analysis for your home, based on recent sales near you.</p>
+            <a class="btn btn--primary" href="/contact.html?from=index-cma">Ask for a free market analysis</a>
+          </div>
+        </div>
+        <div class="frame frame--arch home-value__photo" data-reveal="left">
+          <img src="/assets/images/photos/jared-brick-house-800.webp"
+               srcset="/assets/images/photos/jared-brick-house-400.webp 400w, /assets/images/photos/jared-brick-house-800.webp 800w, /assets/images/photos/jared-brick-house-1200.webp 1200w"
+               sizes="20rem" width="800" height="1067" loading="lazy"
+               alt="Jared holding a folder on the front walk of a brick colonial home"
+               style="--frame-pos: 50% 60%">
+        </div>
+      </div>
+    </section>
+
+    <!-- About / trust band (no college mention on the homepage: owner 2026-10-03) -->
+    <section class="section section--dark about-band" aria-labelledby="about-title">
+      <div class="container split">
+        <div data-reveal>
+          <h2 id="about-title">A local agent who <em>takes the time</em></h2>
+          <p>I’m Jared Cohen, a REALTOR®, and Newton is home. I’m part of the Castles Unlimited team, brokered by eXp Realty, so you work directly with me, backed by a team whose office is right here in Newton.</p>
+          <p>Whether you’re buying, selling, or just starting to look, here’s what you can count on:</p>
+          <ul class="check-list">
+            <li>A personal connection, built around what you need from your next move</li>
+            <li>Every step explained, so nothing about your purchase or sale catches you off guard</li>
+            <li>Clear information at every stage, so the decisions stay in your hands</li>
+          </ul>
+          <p class="about-band__reply">I reply personally the same business day, usually much sooner.</p>
+          <p><a class="link-arrow" href="/about.html">More about me</a></p>
+        </div>
+        <div class="cutout-arch" data-reveal="zoom">
+          <img src="/assets/images/photos/jared-cutout-folder-400.webp"
+               srcset="/assets/images/photos/jared-cutout-folder-400.webp 400w, /assets/images/photos/jared-cutout-folder-800.webp 800w"
+               sizes="10rem" width="400" height="1070" loading="lazy"
+               alt="Jared Cohen smiling, holding a leather folder">
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured homes: Castles Unlimited team listings shown with written consent (owner 2026-12-22).
+         featured.js fills it from /assets/data/featured.json; it stays hidden while that list is empty. -->
+    <section class="section section--tint featured-homes" aria-labelledby="featured-title" data-featured hidden>
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">From my team</span>
+          <h2 id="featured-title">Featured homes</h2>
+          <p class="text-muted">Homes my Castles Unlimited teammates have on the market now. Ask me about any of them, or about what’s coming up next.</p>
+        </div>
+        <div class="listing-grid" data-featured-list data-heading-level="3"></div>
+      </div>
+    </section>
+
+    <!-- Newton & the towns: the 13 villages in plain text (for readers and search engines),
+         a link to the Newton page, and compact town chips. Each chip opens that town's live
+         listings on Jared's eXp search site in a new tab (owner's choice 2026-10-03; URLs in
+         CLAUDE.md); site-search.js points them at /listings.html while MLS PIN data is fresh. -->
+    <section class="section section--pattern home-area" aria-labelledby="area-title">
+      <div class="container">
+        <div class="split home-area__split">
+          <div data-reveal>
+            <span class="eyebrow">Where I work</span>
+            <h2 id="area-title">Newton and the neighborhoods beyond</h2>
+            <p>Newton is made up of 13 villages, and each one has its own feel, from its village center to how the morning commute works. I focus on Newton and the neighboring towns, so the advice you get comes from knowing these streets, not from a map of “the Boston area.”</p>
+            <h3 class="home-area__label">Newton’s 13 villages</h3>
+            <ul class="village-list">
+              <li>Auburndale</li><li>Chestnut Hill</li><li>Newton Centre</li><li>Newton Corner</li>
+              <li>Newton Highlands</li><li>Newton Lower Falls</li><li>Newton Upper Falls</li><li>Newtonville</li>
+              <li>Nonantum</li><li>Oak Hill</li><li>Thompsonville</li><li>Waban</li><li>West Newton</li>
+            </ul>
+            <p><a class="link-arrow" href="/newton.html">Explore Newton’s villages</a></p>
+          </div>
+          <div class="towns" data-reveal="right">
+            <h3 class="towns__title">Homes for sale by town</h3>
+            <ul class="chip-list">
+            <li><a class="chip chip--primary" href="https://jaredcohen.exprealty.com/areas/newton/ma" target="_blank" rel="noopener">Newton<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/needham/ma" target="_blank" rel="noopener">Needham<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/brookline/ma" target="_blank" rel="noopener">Brookline<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/index.php?advanced=1&amp;display=Chestnut+Hill&amp;pak=neighborhood%3Ag10_drt2u94u&amp;statuses%5B%5D=0&amp;statuses%5B%5D=57&amp;custombox=&amp;types%5B%5D=1&amp;types%5B%5D=2&amp;types%5B%5D=3&amp;types%5B%5D=4&amp;types%5B%5D=5&amp;types%5B%5D=6&amp;types%5B%5D=8&amp;types%5B%5D=9&amp;types%5B%5D=12&amp;types%5B%5D=15&amp;types%5B%5D=17&amp;types%5B%5D=18&amp;types%5B%5D=20&amp;types%5B%5D=28&amp;types%5B%5D=29&amp;types%5B%5D=30&amp;types%5B%5D=31&amp;types%5B%5D=33&amp;types%5B%5D=34&amp;types%5B%5D=37&amp;types%5B%5D=43&amp;types%5B%5D=45&amp;types%5B%5D=50&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000&amp;rtype=map#rslt" target="_blank" rel="noopener">Chestnut Hill<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/natick/ma" target="_blank" rel="noopener">Natick<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/waltham/ma" target="_blank" rel="noopener">Waltham<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/index.php?advanced=1&amp;display=Brighton&amp;pak=neighborhood%3Ag10_drt2uv6d&amp;statuses%5B%5D=0&amp;statuses%5B%5D=57&amp;custombox=&amp;types%5B%5D=1&amp;types%5B%5D=2&amp;types%5B%5D=3&amp;types%5B%5D=4&amp;types%5B%5D=5&amp;types%5B%5D=6&amp;types%5B%5D=8&amp;types%5B%5D=9&amp;types%5B%5D=12&amp;types%5B%5D=15&amp;types%5B%5D=17&amp;types%5B%5D=18&amp;types%5B%5D=20&amp;types%5B%5D=28&amp;types%5B%5D=29&amp;types%5B%5D=30&amp;types%5B%5D=31&amp;types%5B%5D=33&amp;types%5B%5D=34&amp;types%5B%5D=37&amp;types%5B%5D=43&amp;types%5B%5D=45&amp;types%5B%5D=50&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000&amp;rtype=map#rslt" target="_blank" rel="noopener">Brighton<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/allston/ma" target="_blank" rel="noopener">Allston<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/watertown/ma" target="_blank" rel="noopener">Watertown<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            <li><a class="chip" href="https://jaredcohen.exprealty.com/areas/wellesley/ma" target="_blank" rel="noopener">Wellesley<span class="visually-hidden"> homes for sale (opens in a new tab)</span><span class="chip__icon" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="chip-hint">Each town opens its live listings and local market stats on my full search site.</p>
+            <a class="btn btn--primary" href="/listings.html">Search all homes</a>
+          </div>
+        </div>
+
+        <!-- The site's own quick search: site-search.js shows it only while the MLS PIN data
+             is fresh. It opens listings.html with these filters. -->
+        <form class="quick-search home-area__search" action="/listings.html" method="get" role="search" aria-label="Search homes for sale" data-quick-search hidden>
           <div class="field">
             <label class="field__label" for="quick-town">Town</label>
             <select class="field__select" id="quick-town" name="town">
@@ -179,199 +333,23 @@
           </div>
           <button class="btn btn--primary" type="submit">Search homes</button>
         </form>
-
-        <div class="embed-card" data-search-fallback>
-          <div class="embed embed--search" data-embed="home-search" id="home-search"></div>
-
-          <!-- BoldTrail widgets: copied VERBATIM from docs/boldtrail-embeds.md.
-               Only additions: a title attribute and loading="lazy" (below the fold). -->
-          <template id="home-search-narrow">
-            <!-- Property Search Widget -->
-            <!-- [html-validate-disable-next no-unknown-elements, no-deprecated-attr, attr-case] -->
-            <iframe style="width:280px; height:680px;" src="https://jaredcohen.exprealty.com/embed.php" allowtransparency="true" frameBorder="0" title="Property search" loading="lazy"> </iframe>
-          </template>
-          <template id="home-search-wide">
-            <!-- Website/Search Widget -->
-            <!-- [html-validate-disable-next no-unknown-elements, no-deprecated-attr, attr-case] -->
-            <iframe style="width: 960px; height:300px;" src="https://jaredcohen.exprealty.com/wide.php" allowtransparency="true" frameBorder="0" title="Property search" loading="lazy"> </iframe>
-          </template>
-        </div>
       </div>
     </section>
 
-    <!-- Featured homes: Castles Unlimited team listings shown with written consent (owner 2026-12-22).
-         featured.js fills it from /assets/data/featured.json; it stays hidden while that list is empty. -->
-    <section class="section section--tint featured-homes" aria-labelledby="featured-title" data-featured hidden>
-      <div class="container">
-        <div class="section__header">
-          <span class="eyebrow">From my team</span>
-          <h2 id="featured-title">Featured homes</h2>
-          <p class="text-muted">Homes my Castles Unlimited teammates have on the market now. Ask me about any of them, or about what's coming up next.</p>
-        </div>
-        <div class="listing-grid" data-featured-list data-heading-level="3"></div>
-      </div>
-    </section>
-
-    <!-- Service area -->
-    <section class="section section--pattern" aria-labelledby="area-title">
-      <div class="container">
-        <div class="split">
-          <div data-reveal>
-            <span class="eyebrow">Where I work</span>
-            <h2 id="area-title">Newton and the neighborhoods beyond</h2>
-            <p>Newton is made up of 13 villages, and each one has its own feel, from its village center to how the morning commute works. I focus on Newton and the neighboring towns, so the advice you get comes from knowing these streets, not from a map of "the Boston area."</p>
-          </div>
-          <div class="frame" data-reveal="right">
-            <img src="/assets/images/photos/jared-brick-house-800.webp"
-                 srcset="/assets/images/photos/jared-brick-house-400.webp 400w, /assets/images/photos/jared-brick-house-800.webp 800w, /assets/images/photos/jared-brick-house-1200.webp 1200w"
-                 sizes="(min-width: 56em) 34rem, 100vw" width="800" height="1067" loading="lazy"
-                 alt="Jared standing on the brick walkway of a brick colonial home"
-                 style="--frame-pos: 50% 58%">
-          </div>
-        </div>
-
-        <!-- Browse by town: each tile opens that town's live listings and market stats on
-             Jared's eXp search site (owner's choice 2026-10-03; URLs listed in CLAUDE.md). -->
-        <div class="towns" data-reveal>
-          <h3 class="towns__title">Homes for sale by town</h3>
-          <p class="text-muted" data-town-hint>Each town opens its live listings and local market stats on my full search site.</p>
-          <ul class="town-tiles" data-reveal-stagger>
-            <li><a class="town-tile town-tile--primary" href="https://jaredcohen.exprealty.com/areas/newton/ma" target="_blank" rel="noopener"><span class="town-tile__name">Newton</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/needham/ma" target="_blank" rel="noopener"><span class="town-tile__name">Needham</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/brookline/ma" target="_blank" rel="noopener"><span class="town-tile__name">Brookline</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/index.php?advanced=1&amp;display=Chestnut+Hill&amp;pak=neighborhood%3Ag10_drt2u94u&amp;statuses%5B%5D=0&amp;statuses%5B%5D=57&amp;custombox=&amp;types%5B%5D=1&amp;types%5B%5D=2&amp;types%5B%5D=3&amp;types%5B%5D=4&amp;types%5B%5D=5&amp;types%5B%5D=6&amp;types%5B%5D=8&amp;types%5B%5D=9&amp;types%5B%5D=12&amp;types%5B%5D=15&amp;types%5B%5D=17&amp;types%5B%5D=18&amp;types%5B%5D=20&amp;types%5B%5D=28&amp;types%5B%5D=29&amp;types%5B%5D=30&amp;types%5B%5D=31&amp;types%5B%5D=33&amp;types%5B%5D=34&amp;types%5B%5D=37&amp;types%5B%5D=43&amp;types%5B%5D=45&amp;types%5B%5D=50&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000&amp;rtype=map#rslt" target="_blank" rel="noopener"><span class="town-tile__name">Chestnut Hill</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/natick/ma" target="_blank" rel="noopener"><span class="town-tile__name">Natick</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/waltham/ma" target="_blank" rel="noopener"><span class="town-tile__name">Waltham</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/index.php?advanced=1&amp;display=Brighton&amp;pak=neighborhood%3Ag10_drt2uv6d&amp;statuses%5B%5D=0&amp;statuses%5B%5D=57&amp;custombox=&amp;types%5B%5D=1&amp;types%5B%5D=2&amp;types%5B%5D=3&amp;types%5B%5D=4&amp;types%5B%5D=5&amp;types%5B%5D=6&amp;types%5B%5D=8&amp;types%5B%5D=9&amp;types%5B%5D=12&amp;types%5B%5D=15&amp;types%5B%5D=17&amp;types%5B%5D=18&amp;types%5B%5D=20&amp;types%5B%5D=28&amp;types%5B%5D=29&amp;types%5B%5D=30&amp;types%5B%5D=31&amp;types%5B%5D=33&amp;types%5B%5D=34&amp;types%5B%5D=37&amp;types%5B%5D=43&amp;types%5B%5D=45&amp;types%5B%5D=50&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000&amp;rtype=map#rslt" target="_blank" rel="noopener"><span class="town-tile__name">Brighton</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/allston/ma" target="_blank" rel="noopener"><span class="town-tile__name">Allston</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/watertown/ma" target="_blank" rel="noopener"><span class="town-tile__name">Watertown</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/wellesley/ma" target="_blank" rel="noopener"><span class="town-tile__name">Wellesley</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- How I can help: photo cards. The two house photos are stock (Pexels): mood only,
-         never captioned as a listing, a sale, or a town. -->
-    <section class="section section--tint" aria-labelledby="help-title">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <span class="eyebrow">How I can help</span>
-          <h2 id="help-title">Wherever you're starting from</h2>
-          <p class="text-muted">Whether you're buying, selling, or still deciding, here's a good place to begin.</p>
-        </div>
-        <div class="photo-cards" data-reveal-stagger>
-          <article class="photo-card">
-            <img class="photo-card__img" src="/assets/images/places/stock-colonial-autumn-800.webp"
-                 srcset="/assets/images/places/stock-colonial-autumn-400.webp 400w, /assets/images/places/stock-colonial-autumn-800.webp 800w, /assets/images/places/stock-colonial-autumn-1200.webp 1200w"
-                 sizes="(min-width: 52em) 40rem, (min-width: 32rem) 100vw, 32rem" width="800" height="600" loading="lazy" alt=""
-                 style="--photo-pos: 70% 50%">
-            <h3 class="photo-card__title"><a href="/listings.html">Buying a home</a></h3>
-            <p class="photo-card__text">Tell me how you want to live day to day, and I'll help you find the village, the street, and the house that fit.</p>
-            <span class="photo-card__cta link-arrow" aria-hidden="true">Search homes</span>
-          </article>
-          <article class="photo-card">
-            <img class="photo-card__img" src="/assets/images/places/stock-white-colonial-640.webp"
-                 srcset="/assets/images/places/stock-white-colonial-640.webp 640w, /assets/images/places/stock-white-colonial-1280.webp 1280w"
-                 sizes="(min-width: 52em) 45rem, (min-width: 36rem) 100vw, 36rem" width="640" height="426" loading="lazy" alt="">
-            <h3 class="photo-card__title"><a href="#home-value">Selling your home</a></h3>
-            <p class="photo-card__text">Start with a quick estimate of your home's value, then we'll talk through pricing, timing, and getting ready for market.</p>
-            <span class="photo-card__cta link-arrow" aria-hidden="true">What's my home worth?</span>
-          </article>
-          <article class="photo-card">
-            <img class="photo-card__img" src="/assets/images/photos/jared-desk-800.webp"
-                 srcset="/assets/images/photos/jared-desk-400.webp 400w, /assets/images/photos/jared-desk-800.webp 800w, /assets/images/photos/jared-desk-1200.webp 1200w"
-                 sizes="(min-width: 52em) 24rem, 100vw" width="800" height="1067" loading="lazy" alt=""
-                 style="--photo-pos: 60% 40%">
-            <h3 class="photo-card__title"><a href="/resources.html">Free guides</a></h3>
-            <p class="photo-card__text">Practical, plain-English guides for buying, selling, and settling in, in Newton and beyond.</p>
-            <span class="photo-card__cta link-arrow" aria-hidden="true">Browse guides</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Home value (Seller Valuation widget) -->
-    <section class="section" id="home-value" aria-labelledby="home-value-title">
-      <div class="container split split--media-left">
-        <div data-reveal>
-          <span class="eyebrow">For sellers</span>
-          <h2 id="home-value-title">What's my home worth?</h2>
-          <p>Thinking about selling? Start with a quick estimate below, then I'm glad to follow up with a local opinion that accounts for your street, your village, and what's selling nearby.</p>
-          <div class="embed-card home-value__card">
-            <div class="embed" data-embed="seller-valuation">
-              <!-- BoldTrail widget: copied VERBATIM from docs/boldtrail-embeds.md. It submits straight
-                   to BoldTrail, not through the Worker. Only additions (owner-approved 2026-10-03):
-                   title (screen readers) and loading="lazy" (it's below the fold). -->
-              <!-- Seller Valuation Widget -->
-              <!-- [html-validate-disable-next no-unknown-elements, no-deprecated-attr, attr-case] -->
-              <iframe style="width:100%; height:160px;" src="https://jaredcohen.exprealty.com/sellembed.php" allowtransparency="true" frameBorder="0" title="Home value estimate" loading="lazy"> </iframe>
-            </div>
-          </div>
-          <p class="home-value__fallback">Prefer to talk it through? <a href="/contact.html?from=index">Get in touch</a> and we'll go over it together.</p>
-        </div>
-        <div class="frame frame--arch frame--narrow" data-reveal="left">
-          <img src="/assets/images/photos/jared-staircase-800.webp"
-               srcset="/assets/images/photos/jared-staircase-400.webp 400w, /assets/images/photos/jared-staircase-800.webp 800w, /assets/images/photos/jared-staircase-1200.webp 1200w"
-               sizes="(min-width: 28rem) 26rem, 100vw" width="800" height="1067" loading="lazy"
-               alt="Jared in a front hall, gesturing toward a curved staircase">
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured guides (rendered from guides-data.js) -->
+    <!-- Guides: the 3 newest, rendered from guides-data.js (add a guide there, not here) -->
     <section class="section section--tint" aria-labelledby="guides-title">
-      <div class="container guides-feature">
+      <div class="container">
         <div class="section__header" data-reveal>
-          <span class="eyebrow">Free resources</span>
           <h2 id="guides-title">Guides for every step</h2>
-          <p class="text-muted">Free, practical guides covering the questions that come up when you're buying, selling, or settling in, in Newton and beyond.</p>
-          <p class="guides__more"><a class="link-arrow" href="/resources.html">See all guides</a></p>
+          <p class="text-muted">Free, practical guides covering the questions that come up when you’re buying, selling, or settling in, in Newton and beyond.</p>
         </div>
-        <div class="guides-strip" data-guides-strip>
-          <div class="guides-strip__row">
-            <button type="button" class="carousel-btn" data-guides-prev aria-label="Show previous guides" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <!-- Cards are rendered from guides-data.js; add a guide there, not here -->
-            <div class="guides-strip__track" data-guides-list data-reveal-stagger></div>
-            <button type="button" class="carousel-btn" data-guides-next aria-label="Show next guides" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-          <div class="guides-strip__controls" data-guides-controls hidden>
-            <button type="button" class="carousel-btn carousel-btn--text" data-guides-pause aria-label="Pause guide rotation" hidden>
-              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg>
-              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>
-              <span data-pause-label>Pause</span>
-            </button>
-          </div>
-        </div>
+        <div class="grid grid--3 guides-home" data-guides-list data-limit="3" data-reveal-stagger></div>
         <noscript>
           <p>See every guide on the <a href="/resources.html">guides page</a>.</p>
         </noscript>
-      </div>
-    </section>
-
-    <!-- About teaser -->
-    <section class="section section--dark" aria-labelledby="about-title">
-      <div class="container split">
-        <div data-reveal>
-          <span class="eyebrow">About Jared</span>
-          <h2 id="about-title">A local agent who <em>takes the time</em></h2>
-          <p>I'm Jared Cohen, a REALTOR® on the Castles Unlimited team, brokered by eXp Realty, and Newton is home. Whether you're buying, selling, or just starting to look, here's what you can count on:</p>
-          <ul class="check-list">
-            <li>A personal connection, built around what you need from your next move</li>
-            <li>Every step explained, so nothing about your purchase or sale catches you off guard</li>
-            <li>Clear information at every stage, so the decisions stay in your hands</li>
-          </ul>
-          <p><a class="link-arrow" href="/about.html">More about me</a></p>
-        </div>
-        <div class="cutout-arch" data-reveal="zoom">
-          <img src="/assets/images/photos/jared-cutout-folder-400.webp"
-               srcset="/assets/images/photos/jared-cutout-folder-400.webp 400w, /assets/images/photos/jared-cutout-folder-800.webp 800w"
-               sizes="10rem" width="400" height="1070" loading="lazy"
-               alt="Jared Cohen smiling, holding a leather folder">
+        <div class="guides-home__more">
+          <a class="btn btn--secondary" href="/resources.html">See all guides</a>
+          <p>Prefer a short monthly note? <a href="/newsletter.html">Get my newsletter</a>.</p>
         </div>
       </div>
     </section>
@@ -380,7 +358,6 @@
     <section class="section" aria-labelledby="instagram-title">
       <div class="container">
         <div class="section__header" data-reveal>
-          <span class="eyebrow">On social</span>
           <h2 id="instagram-title">Follow along on Instagram</h2>
           <p class="text-muted">Check out my Instagram for my latest open houses, real estate tips, and community events around Newton and the nearby towns.</p>
         </div>

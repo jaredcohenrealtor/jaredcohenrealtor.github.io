@@ -60,26 +60,38 @@
         <li><a href="/contact.html">Contact</a></li>
       </ul>
       <p>Jared Cohen, MA REALTOR® · Castles Unlimited team, brokered by eXp Realty · <a href="tel:+16176583035">617&#8209;658&#8209;3035</a> · <a href="mailto:jared.cohen@exprealty.com">jared.cohen@exprealty.com</a></p>
+      <p>Castles Unlimited, Inc., 837 Beacon Street, Newton, MA 02459 · MA Real Estate Salesperson License #24010203&#8209;RE&#8209;S · Serving Newton, Needham, Brookline, Chestnut Hill, Natick, Waltham, Brighton, Allston, Watertown and Wellesley</p>
       <p>Equal Housing Opportunity · <a href="/fair-housing.html">Fair Housing Statement</a></p>
     </div>
   </noscript>
 
-  <main id="main">
-    <!-- Hero: the photo shows on desktop only (hero--compact), so phones reach the form sooner -->
+  <!-- data-footer-cta="off": this page is the footer band's destination, so the band is hidden here -->
+  <main id="main" data-footer-cta="off">
+    <!-- Hero: the photo shows on desktop only (hero--compact), so phones reach the form sooner.
+         Call / Text sit up top so phone visitors can reach Jared without scrolling (2026-12-23). -->
     <section class="hero hero--compact" aria-labelledby="contact-title">
       <div class="container hero__inner">
         <div class="hero__text">
-          <span class="eyebrow">Contact</span>
-          <h1 id="contact-title">Let's talk</h1>
-          <p class="lead">Whether you're thinking about buying, getting ready to sell, or just have questions about Newton and the nearby towns, I'd be glad to hear from you. Send a message below, or call or email me directly.</p>
+          <h1 id="contact-title">Let’s talk</h1>
+          <p class="lead">Buying, selling, or just curious about Newton and the nearby towns? Send a message below, or call or text me.</p>
+          <div class="btn-group contact-hero__actions">
+            <a class="btn btn--light" href="tel:+16176583035">Call&nbsp;617&#8209;658&#8209;3035</a>
+            <a class="btn btn--ghost-light" href="sms:+16176583035">Text me</a>
+          </div>
         </div>
         <div class="hero__media">
+          <!-- Desktop only: the <source> loads the photo promptly at 56em and up (where .hero--compact shows it);
+               below that the img keeps a 1px blank placeholder, so phones never download the photo. -->
           <div class="arch">
-            <img src="/assets/images/photos/jared-living-room-800.webp"
-                 srcset="/assets/images/photos/jared-living-room-400.webp 400w, /assets/images/photos/jared-living-room-800.webp 800w, /assets/images/photos/jared-living-room-1200.webp 1200w"
-                 sizes="22rem" width="800" height="1067" loading="lazy"
-                 alt="Jared Cohen smiling in a dark suit in a bright living room"
-                 style="--arch-pos: 50% 20%">
+            <picture>
+              <source media="(min-width: 56em)"
+                      srcset="/assets/images/photos/jared-living-room-400.webp 400w, /assets/images/photos/jared-living-room-800.webp 800w, /assets/images/photos/jared-living-room-1200.webp 1200w"
+                      sizes="22rem" width="800" height="1067">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                   width="800" height="1067" fetchpriority="high"
+                   alt="Jared Cohen smiling in a dark suit in a bright living room"
+                   style="--arch-pos: 50% 20%">
+            </picture>
           </div>
         </div>
       </div>
@@ -111,7 +123,7 @@
                 <input class="field__input" id="contact-phone" name="cell_phone_1" type="tel" autocomplete="tel" required>
               </div>
               <div class="field">
-                <label class="field__label" for="contact-looking">I'm looking to… <span class="field__optional">(optional)</span></label>
+                <label class="field__label" for="contact-looking">I’m looking to… <span class="field__optional">(optional)</span></label>
                 <select class="field__select" id="contact-looking" name="looking_to">
                   <option value="">Choose one</option>
                   <option value="buyer">Buy</option>
@@ -131,15 +143,16 @@
               </div>
               <div class="hp-field" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <input type="hidden" name="form_started" value="">
-              <div>
+              <div class="contact-layout__submit">
                 <button class="btn btn--primary" type="submit">Send message</button>
+                <p class="text-muted contact-layout__promise">I reply personally the same business day, usually much sooner.</p>
               </div>
               <div class="form-status" role="status" aria-live="polite"></div>
             </form>
           </div>
 
           <aside class="card contact-layout__details" aria-labelledby="contact-direct-title" data-reveal>
-            <h2 id="contact-direct-title" class="contact-layout__heading">Prefer to call or email?</h2>
+            <h2 id="contact-direct-title" class="contact-layout__heading">Prefer to call, text or email?</h2>
             <!-- The older headshot is Jared's social-media profile photo (owner's choice 2026-10-03) -->
             <div class="profile contact-person">
               <img class="avatar" src="/assets/images/headshots/headshot-400.webp" width="400" height="533" loading="lazy" alt="">
@@ -148,7 +161,7 @@
             <address class="contact-details">
               <dl class="contact-details__list">
                 <dt>Phone</dt>
-                <dd><a href="tel:+16176583035">617&#8209;658&#8209;3035</a></dd>
+                <dd class="contact-details__phone"><a href="tel:+16176583035">Call&nbsp;617&#8209;658&#8209;3035</a> <a href="sms:+16176583035">Text me</a></dd>
                 <dt>Email</dt>
                 <dd><a href="mailto:jared.cohen@exprealty.com">jared.cohen@exprealty.com</a></dd>
                 <!-- Office: Castles Unlimited, per the team privacy policy (owner's choice 2026-10-03). Broker to confirm. -->
