@@ -64,6 +64,6 @@ window.GUIDES = [
     date: "2026-09-28",
     description: "Getting around Newton without a car: the Green Line D branch, commuter rail, MBTA buses, The RIDE, reduced-fare programs, MetroWest RTA, and Bluebikes.",
     pdf: "newton-transportation-guide.pdf",
-    image: "places/stock-newton-centre-station"
+    image: "places/newton-centre-t-sign-card"
   }
 ];

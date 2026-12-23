@@ -2169,6 +2169,28 @@ body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, ifr
 /* ---- about.html ------------------------------------------------------- */
 .about-towns { margin-top: var(--space-5); }
 
+/* "Why real estate": two casual photos of Jared off the clock */
+.about-life {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  max-width: 28rem;
+}
+.about-life figure { margin: 0; }
+.about-life img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.about-life figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 /* Hero call / text line: uses .hero__contact (see index.html) */
 
 /* "What working with me looks like": two numbered step lists (buying / selling) */
@@ -2789,6 +2811,9 @@ body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, ifr
 .village__more summary:hover { color: var(--navy); }
 .village__more > p { margin: 0 0 var(--space-4); }
 .village .card__footer { margin-top: 0; }
+/* A village card with Jared's own photo spans the full row, with a wide banner crop */
+.village--feature { grid-column: 1 / -1; }
+.village--feature .card__media img { aspect-ratio: 21 / 9; object-position: 50% 60%; }
 .village .card__footer a,
 .practical-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .village:target { border-color: var(--royal); box-shadow: 0 0 0 2px var(--royal), var(--shadow-md); }
