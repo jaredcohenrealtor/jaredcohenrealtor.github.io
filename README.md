@@ -29,6 +29,7 @@ Always use the server rather than double-clicking an `.html` file, because the s
 | Turn the scroll-in animation on or off for a block | Add or remove `data-reveal` on it (or `data-reveal-stagger` on a list). Visitors who turn on "reduce motion" never see animation. |
 | Change the domain (e.g. to a custom domain) | Edit `domain` in `site.config.json`, run `npm run set-domain`, then add the domain to the Cloudflare Worker's allowed origins |
 | Check everything before publishing | `npm run validate`, or ask Claude: `/check-site` |
+| Add, update or remove a featured home | `assets/data/featured.json` (see "Featured homes" below) |
 
 ## Folders
 
@@ -45,6 +46,47 @@ Always use the server rather than double-clicking an `.html` file, because the s
 
 Work happens on the `dev` branch. GitHub Pages publishes only `main`, so merging `dev` into `main` is what makes changes live.
 Merge into `main` only when you're ready to publish.
+
+## Home search (MLS PIN IDX download)
+
+`listings.html` has the site's own search, and `home.html?mls=…` shows one home. Both run on MLS PIN's free
+"Manual IDX Download". **They only appear while that data is at most 3 days old** (MLS PIN's rule). Otherwise the
+page quietly falls back to the BoldTrail widget and the eXp town links, as before.
+
+**Before it can go live:**
+1. Written permission from eXp's MA broker for an IDX display (MLS PIN Rules §10.3(c)(vi)).
+2. Ask MLS PIN Data Services (dataservices@mlspin.com, 800-695-3000 x7112) two things: may a script fetch the
+   download on a schedule, and may photos be shown straight from media.mlspin.com?
+3. Cloudflare: in the Worker's settings add the secret `IMPORT_KEY` (any long random string), and keep a copy in
+   `~/.config/jaredcohenrealtor/idx-import-key` on your computer (never in this repo). The `SITE_DATA` KV binding is
+   the same one the Instagram grid uses.
+
+**Refreshing the listings (at least every 3 days; daily is safer):**
+1. Pinergy → Tools → IDX Downloads: download the on-market listings and the agent and office rosters into
+   `assets/_source/idx/` (not committed).
+2. `npm run idx` checks and prepares them, and prints how many homes each town has. `npm run idx -- --upload` sends
+   them to the site.
+
+The first real download may need the column names in `scripts/idx-import.mjs` (FIELDS) adjusted; the script says
+which ones it couldn't find. `npm run test:idx` tests its filtering.
+
+## Featured homes
+
+The "Featured homes" section (Home and Search Homes) shows Castles Unlimited team listings from
+`assets/data/featured.json`. It stays hidden while that list is empty.
+
+- **Only with written consent.** MLS PIN Rules §2.8 require the listing broker's prior written consent to advertise
+  another agent's listing. Get a written OK from the listing agent and eXp (photos included) before adding one, and
+  keep the emails.
+- **Each entry** needs: `mls`, `status` (exactly as in the MLS, e.g. "Active", "Under Agreement"), `type`, `price`
+  (a number), `street`, `unit` (if any), `town`, `state`, `zip`, `beds`, `baths` (or `bathsFull` + `bathsHalf`),
+  `sqft`, `agent`, `office` ("Castles Unlimited, eXp Realty"), `consent` (the date of the written OK), `updated`,
+  and optionally `photo` (an image made by `npm run images` with 400 and 800 widths, e.g.
+  `"places/featured-12-sample-road"`).
+- **Keep it current:** update or remove a listing within 3 days of any change in the MLS. A listing whose status
+  isn't active or under agreement (e.g. "Sold") is hidden automatically, and so is one missing a required detail or
+  its consent date.
+- "Ask about this home" opens the contact form with the MLS number in the message and in the BoldTrail note.
 
 ## Lead forms
 

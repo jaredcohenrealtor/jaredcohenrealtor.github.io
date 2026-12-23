@@ -36,6 +36,10 @@
   <script src="/assets/js/guides-render.js" defer></script>
   <script src="/assets/js/guides-strip.js" defer></script>
   <script src="/assets/js/embeds.js" defer></script>
+  <script src="/assets/js/instagram.js" defer></script>
+  <script src="/assets/js/listing-cards.js" defer></script>
+  <script src="/assets/js/featured.js" defer></script>
+  <script src="/assets/js/site-search.js" defer></script>
 
   <!-- Structured data for search engines (schema.org RealEstateAgent).
        Address = Castles Unlimited office (owner's choice; broker to confirm).
@@ -145,7 +149,38 @@
           <h2 id="search-title">Search homes in Newton and the <em>neighborhoods beyond</em></h2>
           <p class="text-muted">Browse listings by town, price, and home type. Pick a town below to see what's available right now.</p>
         </div>
-        <div class="embed-card">
+        <!-- The site's own quick search (site-search.js shows it, instead of the widget below,
+             only while the MLS PIN data is fresh). It opens listings.html with these filters. -->
+        <form class="quick-search" action="/listings.html" method="get" role="search" aria-label="Search homes for sale" data-quick-search hidden>
+          <div class="field">
+            <label class="field__label" for="quick-town">Town</label>
+            <select class="field__select" id="quick-town" name="town">
+              <option value="">All towns</option>
+              <option>Newton</option><option>Needham</option><option>Brookline</option>
+              <option>Chestnut Hill</option><option>Natick</option><option>Waltham</option>
+              <option>Brighton</option><option>Allston</option><option>Watertown</option><option>Wellesley</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="quick-max">Max price</label>
+            <select class="field__select" id="quick-max" name="max">
+              <option value="">No max</option>
+              <option value="500000">$500,000</option><option value="750000">$750,000</option>
+              <option value="1000000">$1,000,000</option><option value="1500000">$1,500,000</option>
+              <option value="2000000">$2,000,000</option><option value="3000000">$3,000,000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="quick-beds">Beds</label>
+            <select class="field__select" id="quick-beds" name="beds">
+              <option value="">Any</option><option value="2">2+</option><option value="3">3+</option>
+              <option value="4">4+</option><option value="5">5+</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Search homes</button>
+        </form>
+
+        <div class="embed-card" data-search-fallback>
           <div class="embed embed--search" data-embed="home-search" id="home-search"></div>
 
           <!-- BoldTrail widgets: copied VERBATIM from docs/boldtrail-embeds.md.
@@ -161,6 +196,19 @@
             <iframe style="width: 960px; height:300px;" src="https://jaredcohen.exprealty.com/wide.php" allowtransparency="true" frameBorder="0" title="Property search" loading="lazy"> </iframe>
           </template>
         </div>
+      </div>
+    </section>
+
+    <!-- Featured homes: Castles Unlimited team listings shown with written consent (owner 2026-12-22).
+         featured.js fills it from /assets/data/featured.json; it stays hidden while that list is empty. -->
+    <section class="section section--tint featured-homes" aria-labelledby="featured-title" data-featured hidden>
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">From my team</span>
+          <h2 id="featured-title">Featured homes</h2>
+          <p class="text-muted">Homes my Castles Unlimited teammates have on the market now. Ask me about any of them, or about what's coming up next.</p>
+        </div>
+        <div class="listing-grid" data-featured-list data-heading-level="3"></div>
       </div>
     </section>
 
@@ -186,7 +234,7 @@
              Jared's eXp search site (owner's choice 2026-10-03; URLs listed in CLAUDE.md). -->
         <div class="towns" data-reveal>
           <h3 class="towns__title">Homes for sale by town</h3>
-          <p class="text-muted">Each town opens its live listings and local market stats on my full search site.</p>
+          <p class="text-muted" data-town-hint>Each town opens its live listings and local market stats on my full search site.</p>
           <ul class="town-tiles" data-reveal-stagger>
             <li><a class="town-tile town-tile--primary" href="https://jaredcohen.exprealty.com/areas/newton/ma" target="_blank" rel="noopener"><span class="town-tile__name">Newton</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a class="town-tile" href="https://jaredcohen.exprealty.com/areas/needham/ma" target="_blank" rel="noopener"><span class="town-tile__name">Needham</span><span class="town-tile__cta">Homes for sale&nbsp;<span aria-hidden="true">↗</span></span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
@@ -336,14 +384,10 @@
           <h2 id="instagram-title">Follow along on Instagram</h2>
           <p class="text-muted">Check out my Instagram for my latest open houses, real estate tips, and community events around Newton and the nearby towns.</p>
         </div>
-        <div data-embed="instagram">
-          <!-- SnapWidget embed: copied VERBATIM from docs/instagram-feed.md.
-               Only addition (owner-approved 2026-10-03): loading="lazy" (it's below the fold). -->
-          <!-- SnapWidget -->
-          <script src="https://snapwidget.com/js/snapwidget.js"></script>
-          <!-- [html-validate-disable-next no-unknown-elements, no-deprecated-attr] -->
-          <iframe src="https://snapwidget.com/embed/1131613" class="snapwidget-widget" allowtransparency="true" frameborder="0" scrolling="no" style="border:none; overflow:hidden;  width:100%; " title="Instagram Posts" loading="lazy"></iframe>
-        </div>
+        <!-- Latest posts, rendered by instagram.js from the Cloudflare Worker's copy of the
+             Instagram Graph API feed (owner 2026-12-22: no third-party widget). It stays
+             hidden if the feed can't load; the profile link below is always there. -->
+        <ul class="ig-grid" data-ig-feed hidden></ul>
         <!-- The older headshot is Jared's social-media profile photo, so it appears here (owner's choice 2026-10-03) -->
         <a class="profile-link instagram__profile" href="https://www.instagram.com/jaredcohenrealtor" target="_blank" rel="noopener">
           <img class="avatar" src="/assets/images/headshots/headshot-400.webp" width="400" height="533" loading="lazy" alt="">

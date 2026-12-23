@@ -33,6 +33,10 @@
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/analytics.js" defer></script>
   <script src="/assets/js/embeds.js" defer></script>
+  <script src="/assets/js/listing-cards.js" defer></script>
+  <script src="/assets/js/featured.js" defer></script>
+  <script src="/assets/js/listings.js" defer></script>
+  <script src="/assets/js/site-search.js" defer></script>
   <!-- Analytics: verbatim snippets inside a <template>; /assets/js/analytics.js inserts them
        only on the live site (not in localhost preview). Owner-approved 2026-10-03. -->
   <template id="analytics-head">
@@ -81,7 +85,105 @@
 
     <section class="section listings-search" aria-label="Property search">
       <div class="container">
-        <div class="embed-card">
+        <!-- The site's own search (listings.js), shown only while the MLS PIN IDX data in the
+             Worker is at most 3 days old. Until then, and whenever it isn't, the BoldTrail
+             widget below ([data-search-fallback]) is the search. -->
+        <div class="search" data-search hidden>
+          <form class="search-card" id="search-form" data-search-form action="/listings.html" method="get" role="search" aria-label="Filter homes for sale">
+            <fieldset class="search-towns">
+              <legend class="field__label">Towns</legend>
+              <div class="chip-list">
+                <label class="filter-chip"><input type="checkbox" name="town" value="Newton"><span>Newton</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Needham"><span>Needham</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Brookline"><span>Brookline</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Chestnut Hill"><span>Chestnut Hill</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Natick"><span>Natick</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Waltham"><span>Waltham</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Brighton"><span>Brighton</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Allston"><span>Allston</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Watertown"><span>Watertown</span></label>
+                <label class="filter-chip"><input type="checkbox" name="town" value="Wellesley"><span>Wellesley</span></label>
+              </div>
+            </fieldset>
+            <div class="search-fields">
+              <div class="field">
+                <label class="field__label" for="search-min">Min price</label>
+                <select class="field__select" id="search-min" name="min">
+                  <option value="">No min</option>
+                  <option value="300000">$300,000</option><option value="400000">$400,000</option>
+                  <option value="500000">$500,000</option><option value="600000">$600,000</option>
+                  <option value="750000">$750,000</option><option value="1000000">$1,000,000</option>
+                  <option value="1250000">$1,250,000</option><option value="1500000">$1,500,000</option>
+                  <option value="2000000">$2,000,000</option><option value="3000000">$3,000,000</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="search-max">Max price</label>
+                <select class="field__select" id="search-max" name="max">
+                  <option value="">No max</option>
+                  <option value="400000">$400,000</option><option value="500000">$500,000</option>
+                  <option value="600000">$600,000</option><option value="750000">$750,000</option>
+                  <option value="1000000">$1,000,000</option><option value="1250000">$1,250,000</option>
+                  <option value="1500000">$1,500,000</option><option value="2000000">$2,000,000</option>
+                  <option value="3000000">$3,000,000</option><option value="5000000">$5,000,000</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="search-beds">Beds</label>
+                <select class="field__select" id="search-beds" name="beds">
+                  <option value="">Any</option><option value="1">1+</option><option value="2">2+</option>
+                  <option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="search-baths">Baths</label>
+                <select class="field__select" id="search-baths" name="baths">
+                  <option value="">Any</option><option value="1">1+</option><option value="2">2+</option>
+                  <option value="3">3+</option><option value="4">4+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="search-type">Home type</label>
+                <select class="field__select" id="search-type" name="type">
+                  <option value="">Any</option>
+                  <option value="Single Family">Single family</option>
+                  <option value="Condominium">Condo</option>
+                  <option value="Multi-Family">Multi-family</option>
+                  <option value="Land">Land</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-actions">
+              <button class="btn btn--primary" type="submit">Show homes</button>
+              <button class="btn btn--secondary" type="reset">Clear filters</button>
+            </div>
+          </form>
+
+          <div class="search-results">
+            <h2 class="visually-hidden">Homes for sale</h2>
+            <div class="search-bar">
+              <p class="search-count" data-search-count data-search-top tabindex="-1" aria-live="polite"></p>
+              <div class="field search-sort">
+                <label class="field__label" for="search-sort">Sort by</label>
+                <select class="field__select" id="search-sort" name="sort" form="search-form">
+                  <option value="newest">Newest</option>
+                  <option value="price-asc">Price, low to high</option>
+                  <option value="price-desc">Price, high to low</option>
+                </select>
+              </div>
+            </div>
+            <div class="listing-grid" data-search-results></div>
+            <p class="search-empty" data-search-empty hidden>No homes match those filters right now. Try fewer filters, or <a href="/contact.html?from=listings">tell me what you're looking for</a> and I'll keep an eye out.</p>
+            <nav class="search-pager" data-search-pager aria-label="More results" hidden>
+              <button class="btn btn--secondary" type="button" data-page-prev>Previous</button>
+              <span class="search-pager__label" data-page-label></span>
+              <button class="btn btn--secondary" type="button" data-page-next>Next</button>
+            </nav>
+            <p class="search-updated" data-search-updated></p>
+          </div>
+        </div>
+
+        <div class="embed-card" data-search-fallback>
           <!-- embeds.js copies ONE of the two templates below into this slot:
                the wide widget at 1000px+ screen width, the narrow one below that. -->
           <div class="embed embed--search" data-embed="property-search"></div>
@@ -134,6 +236,19 @@
                alt="Jared smiling at a desk in a bright home office"
                style="--frame-pos: 62% 50%">
         </div>
+      </div>
+    </section>
+
+    <!-- Featured homes: Castles Unlimited team listings shown with written consent (owner 2026-12-22).
+         featured.js fills it from /assets/data/featured.json; it stays hidden while that list is empty. -->
+    <section class="section featured-homes" aria-labelledby="featured-title" data-featured hidden>
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">From my team</span>
+          <h2 id="featured-title">Featured homes</h2>
+          <p class="text-muted">Homes my Castles Unlimited teammates have on the market now. Ask me about any of them, or about what's coming up next.</p>
+        </div>
+        <div class="listing-grid" data-featured-list data-heading-level="3"></div>
       </div>
     </section>
   </main>

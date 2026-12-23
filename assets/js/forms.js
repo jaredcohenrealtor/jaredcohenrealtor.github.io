@@ -51,8 +51,15 @@
     "index": "Home", "about": "About", "listings": "Search Homes",
     "resources": "Guides", "contact": "Contact", "404": "Page not found",
     "fair-housing": "Fair Housing", "privacy": "Privacy Policy", "accessibility": "Accessibility",
-    "newsletter": "Newsletter"
+    "newsletter": "Newsletter", "home": "Listing details"
   };
+
+  // "Ask about this home" links (featured homes, home search) add
+  // ?listing=<MLS number>. Only letters, digits and dashes are kept.
+  function listingAsked() {
+    return (new URLSearchParams(window.location.search).get("listing") || "")
+      .replace(/[^A-Za-z0-9-]/g, "").slice(0, 20);
+  }
 
   function pageName(slug) {
     if (!slug) return "";
@@ -262,6 +269,7 @@
       var extra = [];
       if (DEAL_TYPES.indexOf(looking) !== -1) payload.deal_type = looking;
       else if (looking === "exploring") extra.push("Looking to: Just exploring");
+      if (listingAsked()) extra.push("Asked about listing: MLS " + listingAsked());
       var userMessage = get("message");
       payload.message = (userMessage ? userMessage + "\n\n" : "") + contextBlock(extra);
     }
@@ -390,6 +398,12 @@
       if ((t.type === "radio" || choiceGroup(t)) && hasError(t)) checkField(f, t);
     });
     form.addEventListener("submit", onSubmit);
+
+    // Came from "Ask about this home"? Start the message for them (they can edit it).
+    var msg = form.querySelector('textarea[name="message"]');
+    if (msg && !msg.value && listingAsked()) {
+      msg.value = "I'd like to know more about the home with MLS number " + listingAsked() + ".";
+    }
 
     // Already unlocked this guide in this browser? Skip the form.
     if (form.getAttribute("data-lead-form") === "guide" &&
