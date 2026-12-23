@@ -56,7 +56,6 @@ const JOBS = [
   { src: "_source/newton/jared-newton-centre-bench.jpg", out: "images/photos/jared-newton-centre-bench", widths: [400, 800, 1200], quality: 74 },
   { src: "_source/newton/jared-patio-casual.jpg", out: "images/photos/jared-patio-casual", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.04, width: 1, height: 0.9375 } },
   { src: "_source/newton/jared-newton-centre-selfie.jpg", out: "images/photos/jared-newton-centre-selfie", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.24, width: 1, height: 0.703 } },
-  { src: "_source/newton/newton-centre-station.jpg", out: "images/places/newton-centre-station", widths: [400, 800, 1200], quality: 74 },
   { src: "_source/newton/newton-centre-storefronts.jpg", out: "images/places/newton-centre-storefronts", widths: [400, 800, 1200], quality: 66 },
   { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign", widths: [400, 800, 1200], quality: 74 },
   { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign-card", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.17, width: 1, height: 0.5 } }
