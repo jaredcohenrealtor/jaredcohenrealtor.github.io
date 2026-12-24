@@ -50,7 +50,15 @@ const JOBS = [
   { src: "_source/imagesOfProperties/IMG_9914.jpg", out: "images/places/staged-kitchen-panorama", widths: [800, 1600, 2400], quality: 68 },
   { src: "_source/imagesOfProperties/pexels-philevenphotos-15914833.jpg", out: "images/places/stock-newton-centre-station", widths: [400, 800], quality: 72 }, // Newton Centre, MA (sign in frame)
   { src: "_source/imagesOfProperties/pexels-gene-samit-546626702-34793388.jpg", out: "images/places/stock-colonial-autumn", widths: [400, 800, 1200], quality: 72 }, // Doylestown, PA: never label it a MA town
-  { src: "_source/imagesOfProperties/pexels-banx-photography-283688202-34933247.jpg", out: "images/places/stock-white-colonial", widths: [640, 1280], quality: 72 } // Salem, MA: not in the service area
+  { src: "_source/imagesOfProperties/pexels-banx-photography-283688202-34933247.jpg", out: "images/places/stock-white-colonial", widths: [640, 1280], quality: 72 }, // Salem, MA: not in the service area
+  // Jared's own Newton Centre photos (2026-11-15 shoot and video stills; RAS media catalog, rights "own"), added 2026-12-23
+  { src: "_source/newton/jared-newton-centre-sidewalk.jpg", out: "images/photos/jared-newton-centre-sidewalk", widths: [400, 800, 1200], quality: 74, crop: { left: 0, top: 0.03, width: 1, height: 0.9375 } },
+  { src: "_source/newton/jared-newton-centre-bench.jpg", out: "images/photos/jared-newton-centre-bench", widths: [400, 800, 1200], quality: 74 },
+  { src: "_source/newton/jared-patio-casual.jpg", out: "images/photos/jared-patio-casual", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.04, width: 1, height: 0.9375 } },
+  { src: "_source/newton/jared-newton-centre-selfie.jpg", out: "images/photos/jared-newton-centre-selfie", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.24, width: 1, height: 0.703 } },
+  { src: "_source/newton/newton-centre-storefronts.jpg", out: "images/places/newton-centre-storefronts", widths: [400, 800, 1200], quality: 66 },
+  { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign", widths: [400, 800, 1200], quality: 74 },
+  { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign-card", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.17, width: 1, height: 0.5 } }
 ];
 
 const QUALITY = 80;

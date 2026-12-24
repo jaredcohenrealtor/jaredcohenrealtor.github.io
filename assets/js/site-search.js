@@ -5,12 +5,11 @@
  * changes and the eXp links and BoldTrail widget stay.
  *
  * When the data is fresh:
- *   - town tiles (Home) and town chips (Search Homes, About) link to
+ *   - town chips (Home, Search Homes, About) link to
  *     /listings.html?town=<town> in the same tab, instead of the eXp town
  *     pages in a new tab, and the hint lines under them say so;
- *   - the homepage search section shows its quick-search form
- *     ([data-quick-search]) instead of the BoldTrail widget
- *     ([data-search-fallback]).
+ *   - the homepage shows its quick-search form ([data-quick-search]);
+ *     a [data-search-fallback] card, if a page has one, is hidden.
  * listings.html itself is handled by listings.js.
  */
 (function () {
@@ -20,13 +19,12 @@
   var EXP = "jaredcohen.exprealty.com";
   if (!window.fetch) return;
 
-  var links = document.querySelectorAll('a.town-tile[href*="' + EXP + '"], a.chip[href*="' + EXP + '"]');
+  var links = document.querySelectorAll('a.chip[href*="' + EXP + '"]');
   var quick = document.querySelector("[data-quick-search]");
   if (!links.length && !quick) return;
 
   function townOf(a) {
-    var name = a.querySelector(".town-tile__name");
-    return (name ? name.textContent : a.firstChild && a.firstChild.textContent || "").trim();
+    return (a.firstChild && a.firstChild.textContent || "").trim();
   }
 
   function retarget(a) {
@@ -48,7 +46,7 @@
 
   function switchOver() {
     Array.prototype.forEach.call(links, retarget);
-    Array.prototype.forEach.call(document.querySelectorAll(".chip-hint, [data-town-hint]"), function (p) {
+    Array.prototype.forEach.call(document.querySelectorAll(".chip-hint"), function (p) {
       p.textContent = "Pick a town to see its homes for sale.";
     });
     if (quick) {
