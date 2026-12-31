@@ -2649,14 +2649,214 @@ body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, ifr
 .contact-layout__promise { margin: 0; font-size: var(--text-sm); }
 
 /* ---- newsletter.html -------------------------------------------------- */
-.newsletter-signup { height: auto; border-top: 3px solid var(--royal); box-shadow: var(--shadow-lg); }
-.newsletter-signup__heading { font-size: var(--text-xl); margin-bottom: var(--space-2); }
-.newsletter-signup__note { margin: 0; font-size: var(--text-sm); }
-.newsletter-signup__unsubscribe { margin-top: var(--space-3); }
-/* "What you'll get": one card per edition */
-.newsletter-edition .check-list { margin-bottom: 0; }
-.newsletter-editions__note { margin: var(--space-6) 0 0; }
-.newsletter-editions__back { margin: var(--space-2) 0 0; }
+/* The Newton Note's own look, inside <main class="nn"> only (owner 2026-12-31: "match the Newton Note theme").
+   Its colors and fonts are the email's (RAS ras/newsletter/theme.py: SURFACES, DISPLAY, TEXT, LANE), so they're
+   kept here as page tokens and never used elsewhere on the site. The header, footer and footer band stay in the
+   eXp palette. Contrast (AA): ink #0d5c63 7.7:1 on white; text #2f4a4e and muted #526a6e pass on white, the
+   sky, the band and the box; the lane teal #0e9095 and coral #da583d are only for large text (3:1+) or shapes;
+   the coral button's dark text is 4.7:1. */
+.nn {
+  --nn-ink: #0d5c63;        /* headings, the masthead band */
+  --nn-text: #2f4a4e;
+  --nn-muted: #526a6e;
+  --nn-lane: #0e9095;       /* the route down the left of every issue */
+  --nn-coral: #da583d;      /* pins, the button */
+  --nn-coral-ink: #04191d;  /* text on coral */
+  --nn-sky: #e6f4f6;        /* the masthead drawing's sky */
+  --nn-band: #d2e8f3;       /* the light blue sections */
+  --nn-box: #e3f2f5;        /* panels on white */
+  --nn-line: #cbe3e4;
+  --nn-radius: 20px;
+  --nn-display: "Fraunces", Georgia, serif;
+  --nn-body: "Nunito", Arial, sans-serif;
+
+  /* The site's own components (form, links, alerts, focus) pick these up inside the page */
+  --navy: var(--nn-ink);
+  --navy-50: var(--nn-muted);
+  --royal: var(--nn-ink);
+  --royal-10: var(--nn-box);
+  --color-text: var(--nn-text);
+  --color-text-muted: var(--nn-muted);
+  --color-heading: var(--nn-ink);
+  --color-link: var(--nn-ink);
+  --color-link-hover: var(--nn-coral-ink);
+  --color-focus: var(--nn-ink);
+  --font-heading: var(--nn-display);
+  --font-body: var(--nn-body);
+  --radius: 10px;
+  color: var(--nn-text);
+  font-family: var(--nn-body);
+}
+
+.nn h1, .nn h2, .nn h3 { font-weight: 600; }
+.nn .eyebrow { color: var(--nn-ink); font-weight: 700; }
+.nn-title { color: var(--nn-lane); }
+.nn-band .nn-title { color: var(--nn-ink); }   /* the lane teal is too light on the band */
+.nn-band { background: var(--nn-band); }
+
+/* Coral pill button with dark text, like the email's */
+.nn-btn {
+  border-radius: 999px;
+  background: var(--nn-coral);
+  color: var(--nn-coral-ink);
+  font-weight: 700;
+}
+.nn-btn:hover { background: var(--nn-ink); color: var(--white); box-shadow: 0 10px 20px -8px rgb(13 92 99 / 0.5); }
+
+/* Hero: the email's masthead (drawing + teal band) as a card, beside the pitch */
+.nn-hero {
+  padding-block: var(--space-6);
+  background: linear-gradient(var(--nn-sky), var(--white));
+}
+.nn-hero__inner { display: grid; gap: var(--space-6); align-items: center; }
+.nn-hero__card {
+  overflow: hidden;
+  border: 1px solid var(--nn-line);
+  border-radius: var(--nn-radius);
+  background: var(--nn-sky);
+  box-shadow: 0 24px 48px -24px rgb(13 92 99 / 0.45);
+  animation: rise 700ms var(--ease-out) both;
+}
+.nn-hero__title { margin: 0; }
+.nn-hero__title img { width: 100%; }
+.nn-hero__band {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--nn-ink);
+  color: #e0f2f1;
+  font-size: var(--text-sm);
+}
+.nn-hero__band strong { color: var(--white); font-size: var(--text-md); font-weight: 700; }
+.nn-hero__text { animation: rise 700ms 120ms var(--ease-out) both; }
+.nn-hero__lead {
+  margin-bottom: var(--space-4);
+  color: var(--nn-ink);
+  font-family: var(--nn-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.nn-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.nn-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.85em 0.3em 0.65em;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--nn-line);
+  color: var(--nn-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.nn-facts li::before {
+  content: "";
+  width: 0.7em;
+  height: 1.05em;
+  background: url("/assets/images/newsletter/pin.svg") center / contain no-repeat;
+}
+.nn-hero__forwarded { margin: var(--space-3) 0 0; color: var(--nn-muted); font-size: var(--text-sm); }
+
+@media (min-width: 56em) {
+  .nn-hero { padding-top: var(--space-8); }
+  .nn-hero__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-8); }
+}
+
+/* Sign-up card: a soft teal panel holding white fields, close under the hero */
+.nn-signup-section { padding-top: var(--space-4); }
+.nn-signup {
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--nn-line);
+  border-radius: var(--nn-radius);
+  background: var(--nn-box);
+}
+@media (min-width: 40em) { .nn-signup { padding: var(--space-7); } }
+.nn-signup .nn-title { margin-bottom: var(--space-2); font-size: var(--text-xl); }
+.nn-signup__note { margin: 0; color: var(--nn-muted); font-size: var(--text-sm); }
+.nn-signup__unsubscribe { margin-top: var(--space-3); }
+.nn .checkbox input { accent-color: var(--nn-ink); }
+.nn .alert { background: var(--white); border-left-color: var(--nn-coral); }
+
+/* "What's inside": the email's sections as stops on its route (a teal line with coral pins) */
+.nn-route {
+  position: relative;
+  margin: 0;
+  padding: 0 0 var(--space-7) 52px;
+  list-style: none;
+}
+.nn-route::before {               /* the line */
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 20px;
+  left: 14px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--nn-lane);
+}
+.nn-route::after {                /* where it ends */
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 28px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect x='12' width='4' height='12' fill='%230e9095'/%3E%3Ccircle cx='14' cy='13' r='8' fill='%230e9095'/%3E%3Ccircle cx='14' cy='13' r='3.4' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.nn-stop { position: relative; padding-bottom: var(--space-5); }
+.nn-stop:last-child { padding-bottom: 0; }
+.nn-stop::before {                /* a pin at each stop */
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -50px;
+  width: 24px;
+  height: 36px;
+  background: url("/assets/images/newsletter/pin.svg") center / contain no-repeat;
+}
+.nn-stop__title { margin-bottom: var(--space-1); color: var(--nn-ink); font-size: var(--text-lg); }
+.nn-stop p { margin: 0; }
+.nn-stop--note { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: center; }
+.nn-stop__photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+/* "When it arrives" */
+.nn-when { margin: 0; }
+.nn-when__card {
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--nn-line);
+  border-radius: var(--nn-radius);
+  background: var(--nn-box);
+}
+.nn-when__card > :last-child { margin-bottom: 0; }
+.nn-when__label {              /* large on purpose: lane and coral pass AA only as large text */
+  margin-bottom: var(--space-2);
+  color: var(--nn-lane);
+  font-family: var(--nn-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* The Monthly Edition in the email's coral (3.9:1 on white, at a large size) */
+.nn-when__card--monthly { background: var(--white); border: 2px solid var(--nn-coral); }
+.nn-when__card--monthly .nn-when__label { color: var(--nn-coral); }
+.nn-when__title { margin-bottom: var(--space-2); font-family: var(--nn-body); font-size: var(--text-md); font-weight: 700; }
+.nn-back { margin: var(--space-6) 0 0; text-align: center; }
 
 /* ---- buy.html --------------------------------------------------------- */
 /* Numbered steps as an <ol> of .card--accent cards (also used by sell.html) */

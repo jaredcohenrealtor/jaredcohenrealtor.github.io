@@ -13,9 +13,10 @@
  * - Sends JSON to the Worker; success only when the reply has success === true.
  * - Guide forms: on success, hide the form, reveal [data-guide-unlock], and
  *   remember the unlock in this browser (localStorage).
- * - Newsletter form: one or both editions (checkboxes). The note starts with
- *   their sign-up line, whose #hashtags BoldTrail turns into contact tags on
- *   purpose (see EDITIONS).
+ * - Newsletter form (The Newton Note): its edition comes from a hidden
+ *   input (newton) since 2026-12-31; the checkbox code for picking editions
+ *   stays for a later second edition. The note starts with the sign-up line,
+ *   whose #hashtags BoldTrail turns into contact tags on purpose (see EDITIONS).
  * - Never put API tokens here. The Worker URL is the only integration value.
  */
 (function () {
@@ -26,7 +27,9 @@
   var TIMEOUT_MS = 20000;
   var DEAL_TYPES = ["buyer", "seller", "buyer,seller", "renter"];
 
-  // Newsletter editions (newsletter.html; Jared, 2026-12-08). BoldTrail turns
+  // Newsletter editions (newsletter.html; Jared, 2026-12-08). Since 2026-12-31
+  // the page offers only The Newton Note (the newton edition, a hidden input):
+  // RAS sends no "elsewhere" edition yet. BoldTrail turns
   // each #word in a note into a tag on the contact, and RAS reads those tags to
   // know who subscribed and to which edition. These are the ONLY # the site
   // puts in a note on purpose; the context block below never carries one.
@@ -34,7 +37,7 @@
     newton: {
       captureMethod: "Newsletter Sign-up (Newton)",
       note: "Newsletter sign-up: Newton edition. #ras-subscribed #ras-newsletter-newton",
-      thanks: "<p><strong>Thanks, you're signed up for the Newton &amp; nearby edition.</strong> It comes once a month, and you can unsubscribe any time.</p>"
+      thanks: "<p><strong>Thanks, you're signed up for The Newton Note.</strong> It comes every Thursday morning, and you can unsubscribe any time.</p>"
     },
     elsewhere: {
       captureMethod: "Newsletter Sign-up (Elsewhere)",
@@ -122,9 +125,10 @@
     return !!(box && box.checked);
   }
 
-  // The editions ticked, in page order: ["newton"], ["elsewhere"] or both
+  // The editions ticked, in page order: ["newton"], ["elsewhere"] or both; a
+  // hidden edition input (the page's only edition) counts as chosen
   function chosenEditions(form) {
-    var boxes = form.querySelectorAll('input[name="edition"]:checked');
+    var boxes = form.querySelectorAll('input[name="edition"]:checked, input[type="hidden"][name="edition"]');
     var keys = [];
     for (var i = 0; i < boxes.length; i++) {
       if (EDITIONS[boxes[i].value]) keys.push(boxes[i].value);
