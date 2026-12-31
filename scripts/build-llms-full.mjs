@@ -66,5 +66,32 @@ const header = `# Jared Cohen | MA REALTOR® — full site text
 > MA Real Estate Salesperson License #24010203-RE-S. Phone and text 617-658-3035. jared.cohen@exprealty.com.
 > A shorter summary is at ${domain}/llms.txt. Generated from the site's pages by scripts/build-llms-full.mjs.`;
 
-writeFileSync(join(ROOT, "llms-full.txt"), header + PAGES.map(pageText).join("") + "\n");
-console.log(`Wrote llms-full.txt from ${PAGES.length} pages.`);
+const full = header + PAGES.map(pageText).join("") + "\n";
+
+// `--check` (npm run check:llms; run before every publish): fails if llms-full.txt is stale, or if
+// llms.txt is missing a sitemap page or a guide, or still names a guide file that no longer exists.
+if (process.argv.includes("--check")) {
+  const problems = [];
+  const current = readFileSync(join(ROOT, "llms-full.txt"), "utf8");
+  if (current !== full) problems.push("llms-full.txt is out of date: run `npm run llms`.");
+  const llms = readFileSync(join(ROOT, "llms.txt"), "utf8");
+  const sitemap = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+  const SKIP = ["/privacy.html", "/accessibility.html"]; // legal pages need not be listed
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (SKIP.some((p) => url.endsWith(p))) continue;
+    if (!llms.includes(`(${url})`)) problems.push(`llms.txt doesn't link ${url}`);
+  }
+  for (const [, , path] of llms.matchAll(/\((https?:\/\/[^)]*?\/(guides\/[^)]+\.html))\)/g)) {
+    if (!guides.includes(path)) problems.push(`llms.txt links a guide that doesn't exist: ${path}`);
+  }
+  const updated = (llms.match(/^Last updated: (\d{4}-\d{2}-\d{2})$/m) || [])[1];
+  if (!updated) problems.push('llms.txt has no "Last updated: YYYY-MM-DD" line.');
+  if (problems.length) {
+    console.error("llms check FAILED:\n- " + problems.join("\n- "));
+    process.exit(1);
+  }
+  console.log(`llms check passed: llms-full.txt is current; llms.txt links every page and guide (last updated ${updated}).`);
+} else {
+  writeFileSync(join(ROOT, "llms-full.txt"), full);
+  console.log(`Wrote llms-full.txt from ${PAGES.length} pages.`);
+}

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Newsletter from Jared Cohen | Newton, MA REALTOR®</title>
-  <meta name="description" content="Sign up for Jared Cohen's monthly email in two editions, Newton-area market numbers and events or renting and first-home tips anywhere. Pick one or both.">
+  <title>The Newton Note, a Weekly Newsletter | Newton, MA REALTOR®</title>
+  <meta name="description" content="Sign up for The Newton Note, Jared Cohen's free weekly email: the week's big local story, village news, events nearby, a restaurant to try and local numbers, every Thursday morning.">
   <link rel="canonical" href="https://www.jaredcohenrealtor.com/newsletter.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jared Cohen | MA REALTOR®">
-  <meta property="og:title" content="Newsletter from Jared Cohen | MA REALTOR®">
-  <meta property="og:description" content="One short email a month from Jared, in two editions: Newton and nearby, and everywhere else. Pick one or both and unsubscribe any time.">
+  <meta property="og:title" content="The Newton Note, a weekly newsletter from Jared Cohen | MA REALTOR®">
+  <meta property="og:description" content="A free email every Thursday morning about Newton and the towns nearby: the big local story, events, a place to eat and more. Unsubscribe any time.">
   <meta property="og:url" content="https://www.jaredcohenrealtor.com/newsletter.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://www.jaredcohenrealtor.com/assets/images/brand/og-image.jpg">
@@ -27,6 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+  <!-- The Newton Note's own fonts, the same as the email's (RAS ras/newsletter/theme.py): this page only -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,0&amp;family=Nunito:wght@400;600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/styles.css">
 
   <script src="/assets/js/include.js" defer></script>
@@ -65,43 +67,45 @@
     </div>
   </noscript>
 
-  <main id="main">
-    <!-- Linked from the footer since 2026-12-23 (before that, Jared only shared the link directly; 2026-12-08).
-         Hero: the photo shows on desktop only (hero--compact), so phones reach the form sooner. -->
-    <section class="hero hero--compact" aria-labelledby="newsletter-title">
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <span class="eyebrow">Newsletter</span>
-          <h1 id="newsletter-title">A monthly note from me</h1>
-          <p class="lead">One short email a month, in two editions. Pick the one that matches your plans, or both.</p>
+  <main id="main" class="nn">
+    <!-- The Newton Note's page (redesigned 2026-12-31 to match the email: RAS ras/newsletter/theme.py has its colors and
+         fonts, art/headers/village its masthead). One newsletter only, The Newton Note (owner 2026-12-31): the
+         "Everywhere else" edition was taken off the page because RAS doesn't send one. Linked from the footer since
+         2026-12-23, and from the email's own "Sign up to get your own" link. -->
+    <section class="nn-hero" aria-labelledby="newsletter-title">
+      <div class="container nn-hero__inner">
+        <div class="nn-hero__card">
+          <h1 id="newsletter-title" class="nn-hero__title">
+            <img src="/assets/images/newsletter/newton-note-masthead.svg" width="600" height="350" fetchpriority="high"
+                 alt="The Newton Note">
+          </h1>
+          <p class="nn-hero__band"><strong>Newton &amp; nearby, from Jared Cohen</strong><span>Every Thursday morning</span></p>
         </div>
-        <div class="hero__media">
-          <!-- Desktop only: the <source> loads the photo promptly at 56em and up (where .hero--compact shows it);
-               below that the img keeps a 1px blank placeholder, so phones never download the photo. -->
-          <div class="arch">
-            <picture>
-              <source media="(min-width: 56em)"
-                      srcset="/assets/images/photos/jared-desk-signing-400.webp 400w, /assets/images/photos/jared-desk-signing-800.webp 800w, /assets/images/photos/jared-desk-signing-1200.webp 1200w"
-                      sizes="22rem" width="800" height="1067">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                   width="800" height="1067" fetchpriority="high"
-                   alt="Jared Cohen writing in a leather folder at a desk"
-                   style="--arch-pos: 62% 50%">
-            </picture>
-          </div>
+        <div class="nn-hero__text">
+          <span class="eyebrow">Free weekly newsletter</span>
+          <p class="nn-hero__lead">Newton’s news, what’s happening nearby and a good place to eat, in your inbox every Thursday morning.</p>
+          <p>The Newton Note is my weekly email for anyone who lives in Newton or the towns around it, or hopes to. I pick every story myself, and each one links to where it was reported.</p>
+          <ul class="nn-facts">
+            <li>Every Thursday</li>
+            <li>Free</li>
+            <li>Unsubscribe any time</li>
+          </ul>
+          <a class="btn nn-btn" href="#newsletter-form-title">Sign me up</a>
+          <p class="nn-hero__forwarded">Did a friend forward you an issue? This is the place to get your own.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="newsletter-form-title">
+    <section class="section nn-signup-section nn-map" aria-labelledby="newsletter-form-title">
       <div class="container container--narrow">
-        <div class="card newsletter-signup" data-reveal>
-          <h2 id="newsletter-form-title" class="newsletter-signup__heading">Sign up</h2>
+        <div class="nn-signup" data-reveal>
+          <h2 id="newsletter-form-title" class="nn-title">Get The Newton Note</h2>
           <!-- Sends to the Worker through forms.js (data-lead-form="newsletter"); field spec in docs/lead-capture.md.
-               The note carries #ras-subscribed, each chosen edition's #ras-newsletter-… tag and, when the texts box is
-               checked, #ras-texts: BoldTrail turns them into tags, which RAS reads. -->
+               The hidden edition input tags every sign-up for the Newton edition (#ras-subscribed #ras-newsletter-newton,
+               plus #ras-texts when the texts box is checked): BoldTrail turns them into tags, which RAS reads. -->
           <form class="form" id="newsletter-form" data-lead-form="newsletter" aria-labelledby="newsletter-form-title" novalidate>
-            <p class="text-muted newsletter-signup__note">All fields are required unless marked optional.</p>
+            <p class="nn-signup__note">All fields are required unless marked optional.</p>
+            <input type="hidden" name="edition" value="newton">
             <div class="form__row form__row--2">
               <div class="field">
                 <label class="field__label" for="newsletter-first">First name</label>
@@ -116,26 +120,6 @@
               <label class="field__label" for="newsletter-email">Email</label>
               <input class="field__input" id="newsletter-email" name="email" type="email" autocomplete="email" required>
             </div>
-            <fieldset class="field-group" id="newsletter-edition" data-choice-group aria-describedby="newsletter-edition-hint">
-              <legend class="field__label">Which editions would you like?</legend>
-              <p class="field__hint" id="newsletter-edition-hint">Pick one or both.</p>
-              <div class="choices">
-                <div class="choice">
-                  <input type="checkbox" name="edition" id="newsletter-edition-newton" value="newton">
-                  <label class="choice__label" for="newsletter-edition-newton">
-                    <span class="choice__title">Newton &amp; nearby</span>
-                    <span class="choice__text">For buying or selling in Newton, Waltham, Watertown, Brighton, Allston, Brookline, Chestnut Hill, Needham, Wellesley or Natick: local market numbers, local events and open houses.</span>
-                  </label>
-                </div>
-                <div class="choice">
-                  <input type="checkbox" name="edition" id="newsletter-edition-elsewhere" value="elsewhere">
-                  <label class="choice__label" for="newsletter-edition-elsewhere">
-                    <span class="choice__title">Everywhere else</span>
-                    <span class="choice__text">For renting, buying or selling anywhere: renting and first-home tips, what mortgage rates are doing, and help finding a great agent wherever you live.</span>
-                  </label>
-                </div>
-              </div>
-            </fieldset>
             <div class="field">
               <label class="field__label" for="newsletter-phone">Mobile phone <span class="field__optional">(optional)</span></label>
               <input class="field__input" id="newsletter-phone" name="cell_phone_1" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="newsletter-phone-hint">
@@ -153,8 +137,8 @@
             <div class="hp-field" aria-hidden="true"><label for="newsletter-website">Website</label><input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <input type="hidden" name="form_started" value="">
             <div>
-              <button class="btn btn--primary" type="submit">Sign me up</button>
-              <p class="text-muted newsletter-signup__note newsletter-signup__unsubscribe">One email a month. You can unsubscribe any time. See the <a href="/privacy.html">Privacy Policy</a>.</p>
+              <button class="btn nn-btn" type="submit">Sign me up</button>
+              <p class="nn-signup__note nn-signup__unsubscribe">One email every Thursday morning. Every issue has an unsubscribe link at the bottom. See the <a href="/privacy.html">Privacy Policy</a>.</p>
             </div>
             <div class="form-status" role="status" aria-live="polite"></div>
           </form>
@@ -162,35 +146,97 @@
       </div>
     </section>
 
-    <!-- What each edition holds: only what the edition descriptions above promise (2026-12-23) -->
-    <section class="section section--tint" aria-labelledby="newsletter-inside-title">
-      <div class="container container--narrow">
+    <!-- What's inside: the email's own sections, in its order and with its titles (RAS art/titles.json), as stops on
+         the route that runs down the left of every issue. Say only what each section does (RAS
+         capabilities/newsletter/SKILL.md); sections run only when there's something worth sharing. -->
+    <section class="section nn-band nn-inside-section" aria-labelledby="newsletter-inside-title">
+      <div class="container nn-inside">
+        <div class="nn-inside__main">
         <div class="section__header">
-          <h2 id="newsletter-inside-title">What you’ll get</h2>
-          <p>One short email a month from me, in the edition that fits your plans. Pick one or both, and unsubscribe any time.</p>
+          <h2 id="newsletter-inside-title" class="nn-title">What’s inside each issue</h2>
+          <p>A short read with a cup of coffee. Not every section runs every week: only what’s worth your time.</p>
         </div>
-        <div class="grid grid--2 newsletter-editions" data-reveal-stagger>
-          <article class="card newsletter-edition">
-            <h3 class="card__title">Newton &amp; nearby</h3>
-            <p>For anyone buying or selling in Newton or the towns around it, from Waltham and Watertown to Needham, Wellesley and Natick.</p>
-            <ul class="check-list">
-              <li>Local market numbers, so you can see how things are moving</li>
-              <li>Local events worth putting on the calendar</li>
-              <li>Upcoming open houses</li>
-            </ul>
+        <ol class="nn-route" data-reveal-stagger>
+          <li class="nn-stop nn-stop--note">
+            <img class="nn-stop__photo" src="/assets/images/photos/jared-newsletter-headshot-200.webp"
+                 srcset="/assets/images/photos/jared-newsletter-headshot-200.webp 200w, /assets/images/photos/jared-newsletter-headshot-400.webp 400w"
+                 sizes="5rem" width="200" height="200" loading="lazy" alt="">
+            <div>
+              <h3 class="nn-stop__title">A note from Jared</h3>
+              <p>A few lines from me on what I noticed around town that week.</p>
+            </div>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">This week’s big story</h3>
+            <p>The one local story most worth reading, with a short “What it means for you” if you live here.</p>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">Around the villages</h3>
+            <p>Quick news from Newton’s villages and the towns next door, each with a link to the full story.</p>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">What’s happening nearby</h3>
+            <p>Events from that Thursday through the next week, each with a line on what you’d see or do.</p>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">Save me a seat</h3>
+            <p>A Newton restaurant worth a visit, plus a few more nearby.</p>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">By the numbers</h3>
+            <p>Local market and town figures, each explained in a sentence and with its source.</p>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">Homeowner’s corner</h3>
+            <p>One task worth doing soon, and its deadline.</p>
+          </li>
+          <li class="nn-stop">
+            <h3 class="nn-stop__title">What do you think?</h3>
+            <p>One easy question to end on. Just reply, and your answer comes straight to me.</p>
+          </li>
+        </ol>
+        </div>
+        <!-- Decorative (desktop only): a sketch of an issue, the masthead over its route and sections, with no words -->
+        <div class="nn-preview" aria-hidden="true">
+          <img src="/assets/images/newsletter/newton-note-masthead.svg" width="600" height="350" loading="lazy" alt="">
+          <div class="nn-preview__band"><span></span><span></span></div>
+          <div class="nn-preview__body">
+            <div class="nn-preview__part nn-preview__part--note"><i></i><b></b><span></span><span></span></div>
+            <div class="nn-preview__part nn-preview__part--panel"><b></b><em></em><span></span><span></span><span></span></div>
+            <div class="nn-preview__part"><b></b><span></span><span></span></div>
+            <div class="nn-preview__part nn-preview__part--panel"><b></b><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+      <!-- The village along the road (the masthead's own pieces, internal/brand/newton-note-scenes.py) -->
+      <div class="nn-village" aria-hidden="true"></div>
+    </section>
+
+    <!-- When it comes: RAS ras/newsletter/schedule.py (sent Thursdays from 6 AM; the first Thursday of a month is the
+         fuller Monthly Edition in place of that week's) -->
+    <section class="section nn-map" aria-labelledby="newsletter-when-title">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <h2 id="newsletter-when-title" class="nn-title">When it arrives</h2>
+        </div>
+        <div class="grid grid--3 nn-when" data-reveal-stagger>
+          <article class="nn-when__card">
+            <p class="nn-when__label">Weekly</p>
+            <h3 class="nn-when__title">Every Thursday morning</h3>
+            <p>It lands early Thursday, in time to plan your week and the weekend ahead.</p>
           </article>
-          <article class="card newsletter-edition">
-            <h3 class="card__title">Everywhere else</h3>
-            <p>For renting, buying or selling anywhere, whether you’re across the country or just outside my area.</p>
-            <ul class="check-list">
-              <li>Renting and first-home tips</li>
-              <li>What mortgage rates are doing, in plain English</li>
-              <li>Help finding a great agent wherever you live</li>
-            </ul>
+          <article class="nn-when__card nn-when__card--monthly">
+            <p class="nn-when__label">Monthly Edition</p>
+            <h3 class="nn-when__title">A fuller issue to start each month</h3>
+            <p>On the first Thursday of the month, a longer Monthly Edition takes the place of that week’s issue.</p>
+          </article>
+          <article class="nn-when__card">
+            <p class="nn-when__label">Easy to leave</p>
+            <h3 class="nn-when__title">Unsubscribe any time</h3>
+            <p>Every issue has an unsubscribe link at the bottom. Texts are separate and optional: check “Text me too” on the form if you’d like them.</p>
           </article>
         </div>
-        <p class="newsletter-editions__note">Texts are separate and optional: check “Text me too” on the form if you’d like them.</p>
-        <p class="newsletter-editions__back"><a class="link-arrow" href="#newsletter-form-title">Back to the sign-up form</a></p>
+        <p class="nn-back"><a class="link-arrow" href="#newsletter-form-title">Back to the sign-up form</a></p>
       </div>
     </section>
   </main>

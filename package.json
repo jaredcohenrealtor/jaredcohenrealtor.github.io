@@ -13,7 +13,8 @@
     "check:verbatim": "node scripts/check-verbatim.mjs",
     "idx": "node scripts/idx-import.mjs",
     "test:idx": "node scripts/test-idx-import.mjs",
-    "llms": "node scripts/build-llms-full.mjs"
+    "llms": "node scripts/build-llms-full.mjs",
+    "check:llms": "node scripts/build-llms-full.mjs --check"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4",

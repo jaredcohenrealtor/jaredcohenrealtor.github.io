@@ -90,6 +90,6 @@ Assessed value ÷ 1,000 × the tax rate. Jared Cohen's Newton Property Tax Works
 
 - [Full site text](https://www.jaredcohenrealtor.com/llms-full.txt): the readable text of the main pages and guide summaries in one file
 
-- [Newsletter](https://www.jaredcohenrealtor.com/newsletter.html): a monthly email with Newton-area market notes and events, or renting and first-home tips anywhere
+- [The Newton Note](https://www.jaredcohenrealtor.com/newsletter.html): Jared's free weekly newsletter, every Thursday morning: the week's big local story, news from Newton's villages and nearby towns, events, a restaurant pick, local numbers and a homeowner task; the first issue of each month is a fuller Monthly Edition
 - [All guides](https://www.jaredcohenrealtor.com/resources.html)
 - [Fair Housing Statement](https://www.jaredcohenrealtor.com/fair-housing.html)

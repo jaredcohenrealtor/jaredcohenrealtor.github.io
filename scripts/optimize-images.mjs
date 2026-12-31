@@ -58,7 +58,9 @@ const JOBS = [
   { src: "_source/newton/jared-newton-centre-selfie.jpg", out: "images/photos/jared-newton-centre-selfie", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.24, width: 1, height: 0.703 } },
   { src: "_source/newton/newton-centre-storefronts.jpg", out: "images/places/newton-centre-storefronts", widths: [400, 800, 1200], quality: 66 },
   { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign", widths: [400, 800, 1200], quality: 74 },
-  { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign-card", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.17, width: 1, height: 0.5 } }
+  { src: "_source/newton/newton-centre-t-sign.jpg", out: "images/places/newton-centre-t-sign-card", widths: [400, 800], quality: 74, crop: { left: 0, top: 0.17, width: 1, height: 0.5 } },
+  // The Newton Note headshot: the same photo beside "A note from Jared" in every issue (RAS ras/newsletter/art/jared.jpg; Jared's choice 2026-12-26)
+  { src: "_source/newsletter/jared-newsletter.jpg", out: "images/photos/jared-newsletter-headshot", widths: [200, 400] }
 ];
 
 const QUALITY = 80;
