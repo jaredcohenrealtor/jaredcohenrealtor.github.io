@@ -96,7 +96,7 @@
       </div>
     </section>
 
-    <section class="section nn-signup-section" aria-labelledby="newsletter-form-title">
+    <section class="section nn-signup-section nn-map" aria-labelledby="newsletter-form-title">
       <div class="container container--narrow">
         <div class="nn-signup" data-reveal>
           <h2 id="newsletter-form-title" class="nn-title">Get The Newton Note</h2>
@@ -149,8 +149,9 @@
     <!-- What's inside: the email's own sections, in its order and with its titles (RAS art/titles.json), as stops on
          the route that runs down the left of every issue. Say only what each section does (RAS
          capabilities/newsletter/SKILL.md); sections run only when there's something worth sharing. -->
-    <section class="section nn-band" aria-labelledby="newsletter-inside-title">
-      <div class="container container--narrow">
+    <section class="section nn-band nn-inside-section" aria-labelledby="newsletter-inside-title">
+      <div class="container nn-inside">
+        <div class="nn-inside__main">
         <div class="section__header">
           <h2 id="newsletter-inside-title" class="nn-title">What’s inside each issue</h2>
           <p>A short read with a cup of coffee. Not every section runs every week: only what’s worth your time.</p>
@@ -194,12 +195,26 @@
             <p>One easy question to end on. Just reply, and your answer comes straight to me.</p>
           </li>
         </ol>
+        </div>
+        <!-- Decorative (desktop only): a sketch of an issue, the masthead over its route and sections, with no words -->
+        <div class="nn-preview" aria-hidden="true">
+          <img src="/assets/images/newsletter/newton-note-masthead.svg" width="600" height="350" loading="lazy" alt="">
+          <div class="nn-preview__band"><span></span><span></span></div>
+          <div class="nn-preview__body">
+            <div class="nn-preview__part nn-preview__part--note"><i></i><b></b><span></span><span></span></div>
+            <div class="nn-preview__part nn-preview__part--panel"><b></b><em></em><span></span><span></span><span></span></div>
+            <div class="nn-preview__part"><b></b><span></span><span></span></div>
+            <div class="nn-preview__part nn-preview__part--panel"><b></b><span></span><span></span></div>
+          </div>
+        </div>
       </div>
+      <!-- The village along the road (the masthead's own pieces, internal/brand/newton-note-scenes.py) -->
+      <div class="nn-village" aria-hidden="true"></div>
     </section>
 
     <!-- When it comes: RAS ras/newsletter/schedule.py (sent Thursdays from 6 AM; the first Thursday of a month is the
          fuller Monthly Edition in place of that week's) -->
-    <section class="section" aria-labelledby="newsletter-when-title">
+    <section class="section nn-map" aria-labelledby="newsletter-when-title">
       <div class="container">
         <div class="section__header section__header--center">
           <h2 id="newsletter-when-title" class="nn-title">When it arrives</h2>

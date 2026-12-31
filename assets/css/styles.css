@@ -2703,10 +2703,41 @@ body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, ifr
 }
 .nn-btn:hover { background: var(--nn-ink); color: var(--white); box-shadow: 0 10px 20px -8px rgb(13 92 99 / 0.5); }
 
-/* Hero: the email's masthead (drawing + teal band) as a card, beside the pitch */
+/* Background art (decorative): drawn with the email's own drawing code, so it's the masthead's sky, hills, trees,
+   buildings and trolley (internal/brand/newton-note-scenes.py writes assets/images/newsletter/*.svg). Text never
+   sits on anything darker than the faint street map, whose lines are #dcecef at the darkest. */
+
+/* Hero: the masthead's sky with a few clouds, rolling hills along the bottom, and the masthead card beside the pitch */
 .nn-hero {
-  padding-block: var(--space-6);
-  background: linear-gradient(var(--nn-sky), var(--white));
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--space-6) calc(var(--space-6) + clamp(3.5rem, 7vw, 7rem));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='38' cy='24' r='14'/%3E%3Ccircle cx='60' cy='18' r='17'/%3E%3Ccircle cx='82' cy='25' r='12'/%3E%3Crect x='24' y='24' width='72' height='14' rx='7'/%3E%3C/g%3E%3C/svg%3E") 6% 18% / 9rem auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='38' cy='24' r='14'/%3E%3Ccircle cx='60' cy='18' r='17'/%3E%3Ccircle cx='82' cy='25' r='12'/%3E%3Crect x='24' y='24' width='72' height='14' rx='7'/%3E%3C/g%3E%3C/svg%3E") 94% 8% / 7rem auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='38' cy='24' r='14'/%3E%3Ccircle cx='60' cy='18' r='17'/%3E%3Ccircle cx='82' cy='25' r='12'/%3E%3Crect x='24' y='24' width='72' height='14' rx='7'/%3E%3C/g%3E%3C/svg%3E") 52% 4% / 5rem auto no-repeat,
+    var(--nn-sky);
+}
+.nn-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: clamp(4.5rem, 9vw, 9rem);
+  background: url("/assets/images/newsletter/hero-hills.svg") center bottom / cover no-repeat;
+}
+
+/* A faint street map behind the white sections, fading out at their top and bottom */
+.nn-map { position: relative; isolation: isolate; }
+.nn-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/assets/images/newsletter/street-map.svg") center top / 360px repeat;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
 }
 .nn-hero__inner { display: grid; gap: var(--space-6); align-items: center; }
 .nn-hero__card {
@@ -2779,6 +2810,7 @@ body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, ifr
   border: 1px solid var(--nn-line);
   border-radius: var(--nn-radius);
   background: var(--nn-box);
+  box-shadow: 0 24px 48px -28px rgb(13 92 99 / 0.45);
 }
 @media (min-width: 40em) { .nn-signup { padding: var(--space-7); } }
 .nn-signup .nn-title { margin-bottom: var(--space-2); font-size: var(--text-xl); }
@@ -2833,6 +2865,76 @@ body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea, select, ifr
   border: 3px solid var(--white);
   border-radius: 50%;
   box-shadow: var(--shadow-sm);
+}
+
+/* "What's inside": the route list, with a sketch of an issue beside it on desktop, and the village along the bottom */
+.nn-inside-section { position: relative; padding-bottom: 0; overflow: hidden; }
+.nn-inside { display: grid; gap: var(--space-8); align-items: start; }
+.nn-inside__main { max-width: var(--container-narrow); }
+.nn-village {
+  height: clamp(7rem, 11vw, 10.5rem);
+  margin-top: var(--space-4);
+  background: url("/assets/images/newsletter/village-strip.svg") 66% bottom / cover no-repeat;  /* phones: the trolley, a house and a shop */
+}
+@media (min-width: 64em) { .nn-village { background-position: center bottom; } }
+.nn-preview { display: none; }
+@media (min-width: 64em) {
+  .nn-inside { grid-template-columns: minmax(0, 1fr) 19rem; gap: var(--space-8); }
+  .nn-preview {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+    display: block;
+    overflow: hidden;
+    margin-top: var(--space-3);
+    border-radius: var(--nn-radius);
+    background: var(--white);
+    box-shadow: 0 30px 60px -30px rgb(13 92 99 / 0.55), 0 0 0 1px var(--nn-line);
+    transform: rotate(2deg);
+  }
+  /* The sketch: grey lines for words, teal bars for titles, the route with its pins */
+  .nn-preview__band { display: grid; gap: 6px; padding: 12px 16px; background: var(--nn-ink); }
+  .nn-preview__band span { height: 7px; width: 70%; border-radius: 4px; background: rgb(255 255 255 / 0.85); }
+  .nn-preview__band span + span { width: 45%; background: rgb(255 255 255 / 0.45); }
+  .nn-preview__body {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    padding: 16px 14px 20px 34px;
+  }
+  .nn-preview__body::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 13px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--nn-lane);
+  }
+  .nn-preview__part { position: relative; display: grid; gap: 6px; }
+  .nn-preview__part::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -28px;
+    width: 14px;
+    height: 21px;
+    background: url("/assets/images/newsletter/pin.svg") center / contain no-repeat;
+  }
+  .nn-preview__part--panel { padding: 10px; border-radius: 12px; background: var(--nn-band); }
+  .nn-preview__part--panel::before { left: -28px; top: 7px; }
+  .nn-preview__part b { display: block; height: 10px; width: 62%; border-radius: 5px; background: var(--nn-lane); }
+  .nn-preview__part span { display: block; height: 6px; border-radius: 3px; background: #dbe6e8; }
+  .nn-preview__part span:last-child { width: 72%; }
+  .nn-preview__part em { display: block; height: 56px; border-radius: 8px; background: linear-gradient(#e6f4f6 60%, #b5dcc3 60%); }
+  .nn-preview__part--note { grid-template-columns: 30px 1fr; column-gap: 10px; }
+  .nn-preview__part--note i {
+    grid-row: span 3;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: url("/assets/images/photos/jared-newsletter-headshot-200.webp") center / cover;
+  }
 }
 
 /* "When it arrives" */
